@@ -1,0 +1,51 @@
+-- 第（3）问 (b)：实现修复后的双进程异步 Peterson 互斥协议
+MODULE main
+VAR
+  pr1 : process prc(pr2.flag, turn, FALSE);
+  pr2 : process prc(pr1.flag, turn, TRUE);
+  turn : boolean;
+ASSIGN
+  init(turn) := FALSE;
+
+DEFINE
+  c1 := pr1.st = c;
+  c2 := pr2.st = c;
+
+INVARSPEC !(c1 & c2)
+LTLSPEC G (pr1.st = t -> F c1)
+LTLSPEC G (pr2.st = t -> F c2)
+
+-- 若输出 is false，说明至少存在一条公平路径。
+LTLSPEC FALSE
+
+-- 选做：否定下式的路径允许进程 1 在进程 2 未进入 c 时再次进入 c。
+-- 两层弱直到都用 (p U q) | G p 展开。
+LTLSPEC G (c1 -> ((c1 U (!c1 & ((!c1 U c2) | G !c1))) | G c1))
+
+MODULE prc(other_flag, turn, mine)
+VAR
+  st : {n, t, c};
+  flag : boolean;
+ASSIGN
+  init(st) := n;
+  init(flag) := FALSE;
+
+  next(st) := case
+    st = n                                 : {n, t};
+    st = t & (!other_flag | turn = mine)    : c;
+    st = c                                 : {c, n};
+    TRUE                                   : st;
+  esac;
+
+  -- flag 从发出请求起一直为真，退出临界区时随状态一起清零。
+  next(flag) := next(st) != n;
+
+  -- 发出请求的同一步把优先权交给对方。每拍只有被调度的进程写 turn。
+  next(turn) := case
+    st = n & next(st) = t : !mine;
+    TRUE                 : turn;
+  esac;
+
+-- 每个进程都会被调度，也不会永久留在临界区。
+FAIRNESS running
+FAIRNESS !(st = c)

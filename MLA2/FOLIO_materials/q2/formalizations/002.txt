@@ -1,0 +1,47 @@
+【Codex 桌面端对话；不是 API 调用日志】
+
+一、样本编号及原文
+id=2
+原始前提：
+[
+  "If people perform in school talent shows often, then they attend and are very engaged with school events.",
+  "People either perform in school talent shows often or are inactive and disinterested members of their community.",
+  "If people chaperone high school dances, then they are not students who attend the school.",
+  "All people who are inactive and disinterested members of their community chaperone high school dances.",
+  "All young children and teenagers who wish to further their academic careers and educational opportunities are students who attend the school.",
+  "Bonnie either both attends and is very engaged with school events and is a student who attends the school, or she neither attends and is very engaged with school events nor is a student who attends the school. "
+]
+原始结论：
+If Bonnie is either both a young child or teenager who wishes to further her academic career and educational opportunities and chaperones high school dances or neither is a young child nor teenager who wishes to further her academic career and educational opportunities, then Bonnie is either a student who attends the school or is an inactive and disinterested member of the community.
+
+二、实际发送内容
+以下是用户一次发送的完整批量提示词。占位符保留原样；样本原文由助手按编号从数据文件读取，见上节。没有单独发送填好占位符的逐条消息。
+
+你负责将每条 FOLIO 样本中的自然语言的前提和结论翻译成 Unicode 一阶逻辑，注意要符合规范，可以参考示例。只翻译，不预测蕴含标签，不为了让结论成立而改变前提。
+
+1. 按原顺序逐条翻译前提，每条前提对应一个公式；结论单独翻译。只需要翻译出前提和结论。
+2. 同一样本中，同一个概念用同一个谓词名；保持参数个数和顺序一致。
+3. 使用类似 `∀x (Student(x) → Read(x))`、`Student('alice')` 的写法。用括号明确量词、否定和联结词的作用域；量化变量不加引号，命名对象常量用单引号。
+4. 不添加原文没有的事实；不要假设不同名字一定指不同对象，也不要把论域限制为文中出现的人或物。
+5. 特别注意否定的是单个谓词、整个合取，还是整个量化公式。
+6. 只返回一个 JSON 对象，不加 Markdown 代码围栏或其他格式。字段为 `id`、`premises_fol`（字符串数组）、`conclusion_fol`（字符串）。
+
+样本编号：{id}\
+前提：{premises}\
+结论：{conclusion}
+
+三、完整可见回答（本样本）
+以下是助手在这次批量对话任务中为本编号生成并直接写入文件的完整 JSON 输出。不是独立聊天轮次。采用此版本。
+
+{
+  "id": 2,
+  "premises_fol": [
+    "∀x (PerformsOften(x) → EngagedWithSchoolEvents(x))",
+    "∀x (PerformsOften(x) ∨ InactiveDisinterested(x))",
+    "∀x (ChaperonesDances(x) → ¬AttendsAsStudent(x))",
+    "∀x (InactiveDisinterested(x) → ChaperonesDances(x))",
+    "∀x (((YoungChild(x) ∨ Teenager(x)) ∧ SeeksAcademicAdvancement(x)) → AttendsAsStudent(x))",
+    "((EngagedWithSchoolEvents('bonnie') ∧ AttendsAsStudent('bonnie')) ∨ (¬EngagedWithSchoolEvents('bonnie') ∧ ¬AttendsAsStudent('bonnie')))"
+  ],
+  "conclusion_fol": "((((YoungChild('bonnie') ∨ Teenager('bonnie')) ∧ SeeksAcademicAdvancement('bonnie')) ∧ ChaperonesDances('bonnie')) ∨ ¬((YoungChild('bonnie') ∨ Teenager('bonnie')) ∧ SeeksAcademicAdvancement('bonnie'))) → (AttendsAsStudent('bonnie') ∨ InactiveDisinterested('bonnie'))"
+}

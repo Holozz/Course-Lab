@@ -1,0 +1,24 @@
+{
+  "id": 0,
+  "premises": [
+    "All humans are mortal.",
+    "Alice is human."
+  ],
+  "conclusion": "Alice is mortal.",
+  "premises_fol": [
+    "∀x (Human(x) → Mortal(x))",
+    "Human('alice')"
+  ],
+  "conclusion_fol": "Mortal('alice')",
+  "z3": {
+    "kb_status": "sat",
+    "kb_not_query_status": "unsat",
+    "kb_query_status": "sat",
+    "reasons": {}
+  },
+  "prediction": "True",
+  "gold_label": "True",
+  "is_correct": true,
+  "process_record": "formalizations/000_example.txt",
+  "error": ""
+}

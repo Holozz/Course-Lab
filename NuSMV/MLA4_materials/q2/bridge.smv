@@ -1,0 +1,61 @@
+-- 第（2）问：四人过桥与手电筒问题（单独过桥耗时分别为 1、3、8、12 分钟）
+-- 请自行设计状态变量、迁移规则与 LTLSPEC 规约
+MODULE main
+VAR
+  -- TRUE 表示在右岸，a、b、c、d 分别耗时 1、3、8、12 分钟。
+  a : boolean;
+  b : boolean;
+  c : boolean;
+  d : boolean;
+  lamp : boolean;
+  spent : 0..23;
+
+IVAR
+  move : {solo_a, solo_b, solo_c, solo_d, ab, ac, ad, bc, bd, cd};
+
+DEFINE
+  take_a := move in {solo_a, ab, ac, ad};
+  take_b := move in {solo_b, ab, bc, bd};
+  take_c := move in {solo_c, ac, bc, cd};
+  take_d := move in {solo_d, ad, bd, cd};
+
+  -- 入选的人必须与手电筒同岸。move 已限制每次选一人或两人。
+  legal := (take_a -> (a = lamp)) & (take_b -> (b = lamp))
+         & (take_c -> (c = lamp)) & (take_d -> (d = lamp));
+  goal := a & b & c & d & lamp;
+
+  -- 按耗时从大到小判断，取同行者中最慢的一人。
+  cost := case
+    take_d : 12;
+    take_c : 8;
+    take_b : 3;
+    TRUE   : 1;
+  esac;
+
+ASSIGN
+  init(a) := FALSE;
+  init(b) := FALSE;
+  init(c) := FALSE;
+  init(d) := FALSE;
+  init(lamp) := FALSE;
+  init(spent) := 0;
+
+  next(a) := a xor (!goal & take_a);
+  next(b) := b xor (!goal & take_b);
+  next(c) := c xor (!goal & take_c);
+  next(d) := d xor (!goal & take_d);
+  next(lamp) := lamp xor !goal;
+
+  -- 终点保持原状。超过 22 分钟一律记为 23，避免越界且保留两条规约所需信息。
+  next(spent) := case
+    goal               : spent;
+    spent + cost <= 22 : spent + cost;
+    TRUE               : 23;
+  esac;
+
+TRANS goal | legal
+
+-- 用 BDD 全局检查。第一条的反例给出 22 分钟内的方案。
+-- 第二条若成立，说明不存在 21 分钟内的方案。
+LTLSPEC !F (goal & spent <= 22)
+LTLSPEC !F (goal & spent <= 21)

@@ -1,0 +1,49 @@
+【Codex 桌面端对话；不是 API 调用日志】
+
+一、样本编号及原文
+id=5
+原始前提：
+[
+  "All employees who schedule a meeting with their customers will appear in the company today. ",
+  "Everyone who has lunch in the company schedules meetings with their customers. ",
+  "Employees will either have lunch in the company or have lunch at home.",
+  "If an employee has lunch at home, then he/she is working remotely from home.",
+  "All employees who are in other countries work remotely from home. ",
+  "No managers work remotely from home. ",
+  "James is either a manager and appears in the company today or neither a manager nor appears in the company today."
+]
+原始结论：
+James does not have lunch in the company.
+
+二、实际发送内容
+以下是用户一次发送的完整批量提示词。占位符保留原样；样本原文由助手按编号从数据文件读取，见上节。没有单独发送填好占位符的逐条消息。
+
+你负责将每条 FOLIO 样本中的自然语言的前提和结论翻译成 Unicode 一阶逻辑，注意要符合规范，可以参考示例。只翻译，不预测蕴含标签，不为了让结论成立而改变前提。
+
+1. 按原顺序逐条翻译前提，每条前提对应一个公式；结论单独翻译。只需要翻译出前提和结论。
+2. 同一样本中，同一个概念用同一个谓词名；保持参数个数和顺序一致。
+3. 使用类似 `∀x (Student(x) → Read(x))`、`Student('alice')` 的写法。用括号明确量词、否定和联结词的作用域；量化变量不加引号，命名对象常量用单引号。
+4. 不添加原文没有的事实；不要假设不同名字一定指不同对象，也不要把论域限制为文中出现的人或物。
+5. 特别注意否定的是单个谓词、整个合取，还是整个量化公式。
+6. 只返回一个 JSON 对象，不加 Markdown 代码围栏或其他格式。字段为 `id`、`premises_fol`（字符串数组）、`conclusion_fol`（字符串）。
+
+样本编号：{id}\
+前提：{premises}\
+结论：{conclusion}
+
+三、完整可见回答（本样本）
+以下是助手在这次批量对话任务中为本编号生成并直接写入文件的完整 JSON 输出。不是独立聊天轮次。采用此版本。
+
+{
+  "id": 5,
+  "premises_fol": [
+    "∀x ((Employee(x) ∧ SchedulesCustomerMeetings(x)) → AppearsAtCompanyToday(x))",
+    "∀x (LunchAtCompany(x) → SchedulesCustomerMeetings(x))",
+    "∀x (Employee(x) → (LunchAtCompany(x) ∨ LunchAtHome(x)))",
+    "∀x ((Employee(x) ∧ LunchAtHome(x)) → WorksRemotelyFromHome(x))",
+    "∀x ((Employee(x) ∧ InOtherCountries(x)) → WorksRemotelyFromHome(x))",
+    "∀x (Manager(x) → ¬WorksRemotelyFromHome(x))",
+    "((Manager('james') ∧ AppearsAtCompanyToday('james')) ∨ (¬Manager('james') ∧ ¬AppearsAtCompanyToday('james')))"
+  ],
+  "conclusion_fol": "¬LunchAtCompany('james')"
+}

@@ -1,0 +1,1578 @@
+[
+  {
+    "id": 1,
+    "premises": [
+      "If people perform in school talent shows often, then they attend and are very engaged with school events.",
+      "People either perform in school talent shows often or are inactive and disinterested members of their community.",
+      "If people chaperone high school dances, then they are not students who attend the school.",
+      "All people who are inactive and disinterested members of their community chaperone high school dances.",
+      "All young children and teenagers who wish to further their academic careers and educational opportunities are students who attend the school.",
+      "Bonnie either both attends and is very engaged with school events and is a student who attends the school, or she neither attends and is very engaged with school events nor is a student who attends the school. "
+    ],
+    "conclusion": "Bonnie performs in school talent shows often.",
+    "premises_fol": [
+      "∀x (PerformsOften(x) → EngagedWithSchoolEvents(x))",
+      "∀x (PerformsOften(x) ∨ InactiveDisinterested(x))",
+      "∀x (ChaperonesDances(x) → ¬AttendsAsStudent(x))",
+      "∀x (InactiveDisinterested(x) → ChaperonesDances(x))",
+      "∀x (((YoungChild(x) ∨ Teenager(x)) ∧ SeeksAcademicAdvancement(x)) → AttendsAsStudent(x))",
+      "((EngagedWithSchoolEvents('bonnie') ∧ AttendsAsStudent('bonnie')) ∨ (¬EngagedWithSchoolEvents('bonnie') ∧ ¬AttendsAsStudent('bonnie')))"
+    ],
+    "conclusion_fol": "PerformsOften('bonnie')",
+    "z3": {
+      "kb_status": "sat",
+      "kb_not_query_status": "sat",
+      "kb_query_status": "sat",
+      "reasons": {}
+    },
+    "prediction": "Uncertain",
+    "gold_label": "Uncertain",
+    "is_correct": true,
+    "process_record": "formalizations/001.txt",
+    "error": ""
+  },
+  {
+    "id": 2,
+    "premises": [
+      "If people perform in school talent shows often, then they attend and are very engaged with school events.",
+      "People either perform in school talent shows often or are inactive and disinterested members of their community.",
+      "If people chaperone high school dances, then they are not students who attend the school.",
+      "All people who are inactive and disinterested members of their community chaperone high school dances.",
+      "All young children and teenagers who wish to further their academic careers and educational opportunities are students who attend the school.",
+      "Bonnie either both attends and is very engaged with school events and is a student who attends the school, or she neither attends and is very engaged with school events nor is a student who attends the school. "
+    ],
+    "conclusion": "If Bonnie is either both a young child or teenager who wishes to further her academic career and educational opportunities and chaperones high school dances or neither is a young child nor teenager who wishes to further her academic career and educational opportunities, then Bonnie is either a student who attends the school or is an inactive and disinterested member of the community.",
+    "premises_fol": [
+      "∀x (PerformsOften(x) → EngagedWithSchoolEvents(x))",
+      "∀x (PerformsOften(x) ∨ InactiveDisinterested(x))",
+      "∀x (ChaperonesDances(x) → ¬AttendsAsStudent(x))",
+      "∀x (InactiveDisinterested(x) → ChaperonesDances(x))",
+      "∀x (((YoungChild(x) ∨ Teenager(x)) ∧ SeeksAcademicAdvancement(x)) → AttendsAsStudent(x))",
+      "((EngagedWithSchoolEvents('bonnie') ∧ AttendsAsStudent('bonnie')) ∨ (¬EngagedWithSchoolEvents('bonnie') ∧ ¬AttendsAsStudent('bonnie')))"
+    ],
+    "conclusion_fol": "((((YoungChild('bonnie') ∨ Teenager('bonnie')) ∧ SeeksAcademicAdvancement('bonnie')) ∧ ChaperonesDances('bonnie')) ∨ ¬((YoungChild('bonnie') ∨ Teenager('bonnie')) ∧ SeeksAcademicAdvancement('bonnie'))) → (AttendsAsStudent('bonnie') ∨ InactiveDisinterested('bonnie'))",
+    "z3": {
+      "kb_status": "sat",
+      "kb_not_query_status": "unsat",
+      "kb_query_status": "sat",
+      "reasons": {}
+    },
+    "prediction": "True",
+    "gold_label": "True",
+    "is_correct": true,
+    "process_record": "formalizations/002.txt",
+    "error": ""
+  },
+  {
+    "id": 3,
+    "premises": [
+      "If people perform in school talent shows often, then they attend and are very engaged with school events.",
+      "People either perform in school talent shows often or are inactive and disinterested members of their community.",
+      "If people chaperone high school dances, then they are not students who attend the school.",
+      "All people who are inactive and disinterested members of their community chaperone high school dances.",
+      "All young children and teenagers who wish to further their academic careers and educational opportunities are students who attend the school.",
+      "Bonnie either both attends and is very engaged with school events and is a student who attends the school, or she neither attends and is very engaged with school events nor is a student who attends the school. "
+    ],
+    "conclusion": "If Bonnie either chaperones high school dances or, if she does not, she performs in school talent shows often, then Bonnie is both a young child or teenager who wishes to further her academic career and educational opportunities and an inactive and disinterested member of the community.",
+    "premises_fol": [
+      "∀x (PerformsOften(x) → EngagedWithSchoolEvents(x))",
+      "∀x (PerformsOften(x) ∨ InactiveDisinterested(x))",
+      "∀x (ChaperonesDances(x) → ¬AttendsAsStudent(x))",
+      "∀x (InactiveDisinterested(x) → ChaperonesDances(x))",
+      "∀x (((YoungChild(x) ∨ Teenager(x)) ∧ SeeksAcademicAdvancement(x)) → AttendsAsStudent(x))",
+      "((EngagedWithSchoolEvents('bonnie') ∧ AttendsAsStudent('bonnie')) ∨ (¬EngagedWithSchoolEvents('bonnie') ∧ ¬AttendsAsStudent('bonnie')))"
+    ],
+    "conclusion_fol": "(ChaperonesDances('bonnie') ∨ (¬ChaperonesDances('bonnie') → PerformsOften('bonnie'))) → (((YoungChild('bonnie') ∨ Teenager('bonnie')) ∧ SeeksAcademicAdvancement('bonnie')) ∧ InactiveDisinterested('bonnie'))",
+    "z3": {
+      "kb_status": "sat",
+      "kb_not_query_status": "sat",
+      "kb_query_status": "unsat",
+      "reasons": {}
+    },
+    "prediction": "False",
+    "gold_label": "False",
+    "is_correct": true,
+    "process_record": "formalizations/003.txt",
+    "error": ""
+  },
+  {
+    "id": 4,
+    "premises": [
+      "All employees who schedule a meeting with their customers will appear in the company today. ",
+      "Everyone who has lunch in the company schedules meetings with their customers. ",
+      "Employees will either have lunch in the company or have lunch at home.",
+      "If an employee has lunch at home, then he/she is working remotely from home.",
+      "All employees who are in other countries work remotely from home. ",
+      "No managers work remotely from home. ",
+      "James is either a manager and appears in the company today or neither a manager nor appears in the company today."
+    ],
+    "conclusion": "James has lunch in the company.",
+    "premises_fol": [
+      "∀x ((Employee(x) ∧ SchedulesCustomerMeetings(x)) → AppearsAtCompanyToday(x))",
+      "∀x (LunchAtCompany(x) → SchedulesCustomerMeetings(x))",
+      "∀x (Employee(x) → (LunchAtCompany(x) ∨ LunchAtHome(x)))",
+      "∀x ((Employee(x) ∧ LunchAtHome(x)) → WorksRemotelyFromHome(x))",
+      "∀x ((Employee(x) ∧ InOtherCountries(x)) → WorksRemotelyFromHome(x))",
+      "∀x (Manager(x) → ¬WorksRemotelyFromHome(x))",
+      "((Manager('james') ∧ AppearsAtCompanyToday('james')) ∨ (¬Manager('james') ∧ ¬AppearsAtCompanyToday('james')))"
+    ],
+    "conclusion_fol": "LunchAtCompany('james')",
+    "z3": {
+      "kb_status": "sat",
+      "kb_not_query_status": "sat",
+      "kb_query_status": "sat",
+      "reasons": {}
+    },
+    "prediction": "Uncertain",
+    "gold_label": "Uncertain",
+    "is_correct": true,
+    "process_record": "formalizations/004.txt",
+    "error": ""
+  },
+  {
+    "id": 5,
+    "premises": [
+      "All employees who schedule a meeting with their customers will appear in the company today. ",
+      "Everyone who has lunch in the company schedules meetings with their customers. ",
+      "Employees will either have lunch in the company or have lunch at home.",
+      "If an employee has lunch at home, then he/she is working remotely from home.",
+      "All employees who are in other countries work remotely from home. ",
+      "No managers work remotely from home. ",
+      "James is either a manager and appears in the company today or neither a manager nor appears in the company today."
+    ],
+    "conclusion": "James does not have lunch in the company.",
+    "premises_fol": [
+      "∀x ((Employee(x) ∧ SchedulesCustomerMeetings(x)) → AppearsAtCompanyToday(x))",
+      "∀x (LunchAtCompany(x) → SchedulesCustomerMeetings(x))",
+      "∀x (Employee(x) → (LunchAtCompany(x) ∨ LunchAtHome(x)))",
+      "∀x ((Employee(x) ∧ LunchAtHome(x)) → WorksRemotelyFromHome(x))",
+      "∀x ((Employee(x) ∧ InOtherCountries(x)) → WorksRemotelyFromHome(x))",
+      "∀x (Manager(x) → ¬WorksRemotelyFromHome(x))",
+      "((Manager('james') ∧ AppearsAtCompanyToday('james')) ∨ (¬Manager('james') ∧ ¬AppearsAtCompanyToday('james')))"
+    ],
+    "conclusion_fol": "¬LunchAtCompany('james')",
+    "z3": {
+      "kb_status": "sat",
+      "kb_not_query_status": "sat",
+      "kb_query_status": "sat",
+      "reasons": {}
+    },
+    "prediction": "Uncertain",
+    "gold_label": "Uncertain",
+    "is_correct": true,
+    "process_record": "formalizations/005.txt",
+    "error": ""
+  },
+  {
+    "id": 6,
+    "premises": [
+      "All employees who schedule a meeting with their customers will appear in the company today. ",
+      "Everyone who has lunch in the company schedules meetings with their customers. ",
+      "Employees will either have lunch in the company or have lunch at home.",
+      "If an employee has lunch at home, then he/she is working remotely from home.",
+      "All employees who are in other countries work remotely from home. ",
+      "No managers work remotely from home. ",
+      "James is either a manager and appears in the company today or neither a manager nor appears in the company today."
+    ],
+    "conclusion": "If James is either a manager or in other countries,  then James either has lunch at home and works remotely from home, or neither has lunch at home nor works remotely from home.",
+    "premises_fol": [
+      "∀x ((Employee(x) ∧ SchedulesCustomerMeetings(x)) → AppearsAtCompanyToday(x))",
+      "∀x (LunchAtCompany(x) → SchedulesCustomerMeetings(x))",
+      "∀x (Employee(x) → (LunchAtCompany(x) ∨ LunchAtHome(x)))",
+      "∀x ((Employee(x) ∧ LunchAtHome(x)) → WorksRemotelyFromHome(x))",
+      "∀x ((Employee(x) ∧ InOtherCountries(x)) → WorksRemotelyFromHome(x))",
+      "∀x (Manager(x) → ¬WorksRemotelyFromHome(x))",
+      "((Manager('james') ∧ AppearsAtCompanyToday('james')) ∨ (¬Manager('james') ∧ ¬AppearsAtCompanyToday('james')))"
+    ],
+    "conclusion_fol": "(Manager('james') ∨ InOtherCountries('james')) → ((LunchAtHome('james') ∧ WorksRemotelyFromHome('james')) ∨ (¬LunchAtHome('james') ∧ ¬WorksRemotelyFromHome('james')))",
+    "z3": {
+      "kb_status": "sat",
+      "kb_not_query_status": "sat",
+      "kb_query_status": "sat",
+      "reasons": {}
+    },
+    "prediction": "Uncertain",
+    "gold_label": "True",
+    "is_correct": false,
+    "process_record": "formalizations/006.txt",
+    "error": ""
+  },
+  {
+    "id": 7,
+    "premises": [
+      "Monkeypox is an infectious disease caused by the monkeypox virus.",
+      "Monkeypox virus can occur in certain animals, including humans.",
+      "Humans are mammals.",
+      "Mammals are animals.",
+      "Symptons of Monkeypox include fever, headache, muscle pains, feeling tired, and so on.",
+      "People feel tired when they get a glu."
+    ],
+    "conclusion": "There is an animal.",
+    "premises_fol": [
+      "(InfectiousDisease('monkeypox') ∧ Causes('monkeypox_virus', 'monkeypox'))",
+      "(∃x (Animal(x) ∧ CanOccurIn('monkeypox_virus', x)) ∧ ∀x (Human(x) → CanOccurIn('monkeypox_virus', x)))",
+      "∀x (Human(x) → Mammal(x))",
+      "∀x (Mammal(x) → Animal(x))",
+      "((SymptomOf('monkeypox', 'fever') ∧ SymptomOf('monkeypox', 'headache')) ∧ (SymptomOf('monkeypox', 'muscle_pains') ∧ SymptomOf('monkeypox', 'tiredness')))",
+      "∀x (GetsFlu(x) → FeelsTired(x))"
+    ],
+    "conclusion_fol": "∃x (Animal(x))",
+    "z3": {
+      "kb_status": "sat",
+      "kb_not_query_status": "unsat",
+      "kb_query_status": "sat",
+      "reasons": {}
+    },
+    "prediction": "True",
+    "gold_label": "True",
+    "is_correct": true,
+    "process_record": "formalizations/007.txt",
+    "error": ""
+  },
+  {
+    "id": 8,
+    "premises": [
+      "Monkeypox is an infectious disease caused by the monkeypox virus.",
+      "Monkeypox virus can occur in certain animals, including humans.",
+      "Humans are mammals.",
+      "Mammals are animals.",
+      "Symptons of Monkeypox include fever, headache, muscle pains, feeling tired, and so on.",
+      "People feel tired when they get a glu."
+    ],
+    "conclusion": "No one gets flu.",
+    "premises_fol": [
+      "(InfectiousDisease('monkeypox') ∧ Causes('monkeypox_virus', 'monkeypox'))",
+      "(∃x (Animal(x) ∧ CanOccurIn('monkeypox_virus', x)) ∧ ∀x (Human(x) → CanOccurIn('monkeypox_virus', x)))",
+      "∀x (Human(x) → Mammal(x))",
+      "∀x (Mammal(x) → Animal(x))",
+      "((SymptomOf('monkeypox', 'fever') ∧ SymptomOf('monkeypox', 'headache')) ∧ (SymptomOf('monkeypox', 'muscle_pains') ∧ SymptomOf('monkeypox', 'tiredness')))",
+      "∀x (GetsFlu(x) → FeelsTired(x))"
+    ],
+    "conclusion_fol": "¬∃x (GetsFlu(x))",
+    "z3": {
+      "kb_status": "sat",
+      "kb_not_query_status": "sat",
+      "kb_query_status": "sat",
+      "reasons": {}
+    },
+    "prediction": "Uncertain",
+    "gold_label": "Uncertain",
+    "is_correct": true,
+    "process_record": "formalizations/008.txt",
+    "error": ""
+  },
+  {
+    "id": 9,
+    "premises": [
+      "Monkeypox is an infectious disease caused by the monkeypox virus.",
+      "Monkeypox virus can occur in certain animals, including humans.",
+      "Humans are mammals.",
+      "Mammals are animals.",
+      "Symptons of Monkeypox include fever, headache, muscle pains, feeling tired, and so on.",
+      "People feel tired when they get a glu."
+    ],
+    "conclusion": "Symptons of Monkeypox include coughing.",
+    "premises_fol": [
+      "(InfectiousDisease('monkeypox') ∧ Causes('monkeypox_virus', 'monkeypox'))",
+      "(∃x (Animal(x) ∧ CanOccurIn('monkeypox_virus', x)) ∧ ∀x (Human(x) → CanOccurIn('monkeypox_virus', x)))",
+      "∀x (Human(x) → Mammal(x))",
+      "∀x (Mammal(x) → Animal(x))",
+      "((SymptomOf('monkeypox', 'fever') ∧ SymptomOf('monkeypox', 'headache')) ∧ (SymptomOf('monkeypox', 'muscle_pains') ∧ SymptomOf('monkeypox', 'tiredness')))",
+      "∀x (GetsFlu(x) → FeelsTired(x))"
+    ],
+    "conclusion_fol": "SymptomOf('monkeypox', 'coughing')",
+    "z3": {
+      "kb_status": "sat",
+      "kb_not_query_status": "sat",
+      "kb_query_status": "sat",
+      "reasons": {}
+    },
+    "prediction": "Uncertain",
+    "gold_label": "Uncertain",
+    "is_correct": true,
+    "process_record": "formalizations/009.txt",
+    "error": ""
+  },
+  {
+    "id": 10,
+    "premises": [
+      "There are six types of wild turkeys: Eastern wild turkey, Osceola wild turkey, Gould’s wild turkey, Merriam’s wild",
+      "turkey, Rio Grande wild turkey, and Ocellated wild turkey.",
+      "Tom is not an Eastern wild turkey.",
+      "Tom is not an Osceola wild turkey.",
+      "Tom is also not a Gould's wild turkey, or a Merriam's wild turkey, or a Rio Grande wild turkey.",
+      "Tom is a wild turkey."
+    ],
+    "conclusion": "Tom is an Ocellated wild turkey.",
+    "premises_fol": [
+      "∀x (((Eastern(x) ∨ Osceola(x)) ∨ (Goulds(x) ∨ Merriams(x))) → WildTurkey(x))",
+      "(∀x ((RioGrande(x) ∨ Ocellated(x)) → WildTurkey(x)) ∧ ∀x (WildTurkey(x) → ((Eastern(x) ∨ Osceola(x)) ∨ ((Goulds(x) ∨ Merriams(x)) ∨ (RioGrande(x) ∨ Ocellated(x))))))",
+      "¬Eastern('tom')",
+      "¬Osceola('tom')",
+      "¬((Goulds('tom') ∨ Merriams('tom')) ∨ RioGrande('tom'))",
+      "WildTurkey('tom')"
+    ],
+    "conclusion_fol": "Ocellated('tom')",
+    "z3": {
+      "kb_status": "sat",
+      "kb_not_query_status": "unsat",
+      "kb_query_status": "sat",
+      "reasons": {}
+    },
+    "prediction": "True",
+    "gold_label": "True",
+    "is_correct": true,
+    "process_record": "formalizations/010.txt",
+    "error": ""
+  },
+  {
+    "id": 11,
+    "premises": [
+      "There are six types of wild turkeys: Eastern wild turkey, Osceola wild turkey, Gould’s wild turkey, Merriam’s wild",
+      "turkey, Rio Grande wild turkey, and Ocellated wild turkey.",
+      "Tom is not an Eastern wild turkey.",
+      "Tom is not an Osceola wild turkey.",
+      "Tom is also not a Gould's wild turkey, or a Merriam's wild turkey, or a Rio Grande wild turkey.",
+      "Tom is a wild turkey."
+    ],
+    "conclusion": "Tom is an Eastern wild turkey.",
+    "premises_fol": [
+      "∀x (((Eastern(x) ∨ Osceola(x)) ∨ (Goulds(x) ∨ Merriams(x))) → WildTurkey(x))",
+      "(∀x ((RioGrande(x) ∨ Ocellated(x)) → WildTurkey(x)) ∧ ∀x (WildTurkey(x) → ((Eastern(x) ∨ Osceola(x)) ∨ ((Goulds(x) ∨ Merriams(x)) ∨ (RioGrande(x) ∨ Ocellated(x))))))",
+      "¬Eastern('tom')",
+      "¬Osceola('tom')",
+      "¬((Goulds('tom') ∨ Merriams('tom')) ∨ RioGrande('tom'))",
+      "WildTurkey('tom')"
+    ],
+    "conclusion_fol": "Eastern('tom')",
+    "z3": {
+      "kb_status": "sat",
+      "kb_not_query_status": "sat",
+      "kb_query_status": "unsat",
+      "reasons": {}
+    },
+    "prediction": "False",
+    "gold_label": "False",
+    "is_correct": true,
+    "process_record": "",
+    "error": ""
+  },
+  {
+    "id": 12,
+    "premises": [
+      "There are six types of wild turkeys: Eastern wild turkey, Osceola wild turkey, Gould’s wild turkey, Merriam’s wild",
+      "turkey, Rio Grande wild turkey, and Ocellated wild turkey.",
+      "Tom is not an Eastern wild turkey.",
+      "Tom is not an Osceola wild turkey.",
+      "Tom is also not a Gould's wild turkey, or a Merriam's wild turkey, or a Rio Grande wild turkey.",
+      "Tom is a wild turkey."
+    ],
+    "conclusion": "Joey is a wild turkey.",
+    "premises_fol": [
+      "∀x (((Eastern(x) ∨ Osceola(x)) ∨ (Goulds(x) ∨ Merriams(x))) → WildTurkey(x))",
+      "(∀x ((RioGrande(x) ∨ Ocellated(x)) → WildTurkey(x)) ∧ ∀x (WildTurkey(x) → ((Eastern(x) ∨ Osceola(x)) ∨ ((Goulds(x) ∨ Merriams(x)) ∨ (RioGrande(x) ∨ Ocellated(x))))))",
+      "¬Eastern('tom')",
+      "¬Osceola('tom')",
+      "¬((Goulds('tom') ∨ Merriams('tom')) ∨ RioGrande('tom'))",
+      "WildTurkey('tom')"
+    ],
+    "conclusion_fol": "WildTurkey('joey')",
+    "z3": {
+      "kb_status": "sat",
+      "kb_not_query_status": "sat",
+      "kb_query_status": "sat",
+      "reasons": {}
+    },
+    "prediction": "Uncertain",
+    "gold_label": "Uncertain",
+    "is_correct": true,
+    "process_record": "",
+    "error": ""
+  },
+  {
+    "id": 13,
+    "premises": [
+      "A Japanese game company created the game the Legend of Zelda.",
+      "All games in the Top 10 list are made by Japanese game companies.",
+      "[BG] If a game sells more than one million copies, then it will be selected into the Top 10 list.",
+      "The Legend of Zelda sold more than one million copies."
+    ],
+    "conclusion": "The Legend of Zelda is in the Top 10 list.",
+    "premises_fol": [
+      "(Game('zelda') ∧ ∃x (JapaneseGameCompany(x) ∧ MadeBy('zelda', x)))",
+      "∀x ((Game(x) ∧ InTopTen(x)) → ∃y (JapaneseGameCompany(y) ∧ MadeBy(x, y)))",
+      "∀x ((Game(x) ∧ SoldOverOneMillion(x)) → InTopTen(x))",
+      "SoldOverOneMillion('zelda')"
+    ],
+    "conclusion_fol": "InTopTen('zelda')",
+    "z3": {
+      "kb_status": "sat",
+      "kb_not_query_status": "unsat",
+      "kb_query_status": "sat",
+      "reasons": {}
+    },
+    "prediction": "True",
+    "gold_label": "True",
+    "is_correct": true,
+    "process_record": "",
+    "error": ""
+  },
+  {
+    "id": 14,
+    "premises": [
+      "A Japanese game company created the game the Legend of Zelda.",
+      "All games in the Top 10 list are made by Japanese game companies.",
+      "[BG] If a game sells more than one million copies, then it will be selected into the Top 10 list.",
+      "The Legend of Zelda sold more than one million copies."
+    ],
+    "conclusion": "FIFA 22 is made by a Japanese video game company.",
+    "premises_fol": [
+      "(Game('zelda') ∧ ∃x (JapaneseGameCompany(x) ∧ MadeBy('zelda', x)))",
+      "∀x ((Game(x) ∧ InTopTen(x)) → ∃y (JapaneseGameCompany(y) ∧ MadeBy(x, y)))",
+      "∀x ((Game(x) ∧ SoldOverOneMillion(x)) → InTopTen(x))",
+      "SoldOverOneMillion('zelda')"
+    ],
+    "conclusion_fol": "∃x (JapaneseGameCompany(x) ∧ MadeBy('fifa22', x))",
+    "z3": {
+      "kb_status": "sat",
+      "kb_not_query_status": "sat",
+      "kb_query_status": "sat",
+      "reasons": {}
+    },
+    "prediction": "Uncertain",
+    "gold_label": "Uncertain",
+    "is_correct": true,
+    "process_record": "",
+    "error": ""
+  },
+  {
+    "id": 15,
+    "premises": [
+      "A Japanese game company created the game the Legend of Zelda.",
+      "All games in the Top 10 list are made by Japanese game companies.",
+      "[BG] If a game sells more than one million copies, then it will be selected into the Top 10 list.",
+      "The Legend of Zelda sold more than one million copies."
+    ],
+    "conclusion": "The Legend of Zelda is not in the Top 10 list.",
+    "premises_fol": [
+      "(Game('zelda') ∧ ∃x (JapaneseGameCompany(x) ∧ MadeBy('zelda', x)))",
+      "∀x ((Game(x) ∧ InTopTen(x)) → ∃y (JapaneseGameCompany(y) ∧ MadeBy(x, y)))",
+      "∀x ((Game(x) ∧ SoldOverOneMillion(x)) → InTopTen(x))",
+      "SoldOverOneMillion('zelda')"
+    ],
+    "conclusion_fol": "¬InTopTen('zelda')",
+    "z3": {
+      "kb_status": "sat",
+      "kb_not_query_status": "sat",
+      "kb_query_status": "unsat",
+      "reasons": {}
+    },
+    "prediction": "False",
+    "gold_label": "False",
+    "is_correct": true,
+    "process_record": "",
+    "error": ""
+  },
+  {
+    "id": 16,
+    "premises": [
+      "All squares have four sides.",
+      "All four-sided things are shapes. "
+    ],
+    "conclusion": "All squares are shapes.",
+    "premises_fol": [
+      "∀x (Square(x) → FourSided(x))",
+      "∀x (FourSided(x) → Shape(x))"
+    ],
+    "conclusion_fol": "∀x (Square(x) → Shape(x))",
+    "z3": {
+      "kb_status": "sat",
+      "kb_not_query_status": "unsat",
+      "kb_query_status": "sat",
+      "reasons": {}
+    },
+    "prediction": "True",
+    "gold_label": "True",
+    "is_correct": true,
+    "process_record": "",
+    "error": ""
+  },
+  {
+    "id": 17,
+    "premises": [
+      "All rabbits are cute. ",
+      "Some turtles exist. ",
+      "An animal is either a rabbit or a squirrel.",
+      "If something is skittish, then it is not still.",
+      "All squirrels are skittish.",
+      "Rock is still."
+    ],
+    "conclusion": "Rock is a turtle.",
+    "premises_fol": [
+      "∀x (Rabbit(x) → Cute(x))",
+      "∃x (Turtle(x))",
+      "∀x (Animal(x) → (Rabbit(x) ∨ Squirrel(x)))",
+      "∀x (Skittish(x) → ¬Still(x))",
+      "∀x (Squirrel(x) → Skittish(x))",
+      "Still('rock')"
+    ],
+    "conclusion_fol": "Turtle('rock')",
+    "z3": {
+      "kb_status": "sat",
+      "kb_not_query_status": "sat",
+      "kb_query_status": "sat",
+      "reasons": {}
+    },
+    "prediction": "Uncertain",
+    "gold_label": "Uncertain",
+    "is_correct": true,
+    "process_record": "",
+    "error": ""
+  },
+  {
+    "id": 18,
+    "premises": [
+      "All rabbits are cute. ",
+      "Some turtles exist. ",
+      "An animal is either a rabbit or a squirrel.",
+      "If something is skittish, then it is not still.",
+      "All squirrels are skittish.",
+      "Rock is still."
+    ],
+    "conclusion": "Rock is not a turtle.",
+    "premises_fol": [
+      "∀x (Rabbit(x) → Cute(x))",
+      "∃x (Turtle(x))",
+      "∀x (Animal(x) → (Rabbit(x) ∨ Squirrel(x)))",
+      "∀x (Skittish(x) → ¬Still(x))",
+      "∀x (Squirrel(x) → Skittish(x))",
+      "Still('rock')"
+    ],
+    "conclusion_fol": "¬Turtle('rock')",
+    "z3": {
+      "kb_status": "sat",
+      "kb_not_query_status": "sat",
+      "kb_query_status": "sat",
+      "reasons": {}
+    },
+    "prediction": "Uncertain",
+    "gold_label": "Uncertain",
+    "is_correct": true,
+    "process_record": "",
+    "error": ""
+  },
+  {
+    "id": 19,
+    "premises": [
+      "All rabbits are cute. ",
+      "Some turtles exist. ",
+      "An animal is either a rabbit or a squirrel.",
+      "If something is skittish, then it is not still.",
+      "All squirrels are skittish.",
+      "Rock is still."
+    ],
+    "conclusion": "Rock is a turtle or cute.",
+    "premises_fol": [
+      "∀x (Rabbit(x) → Cute(x))",
+      "∃x (Turtle(x))",
+      "∀x (Animal(x) → (Rabbit(x) ∨ Squirrel(x)))",
+      "∀x (Skittish(x) → ¬Still(x))",
+      "∀x (Squirrel(x) → Skittish(x))",
+      "Still('rock')"
+    ],
+    "conclusion_fol": "(Turtle('rock') ∨ Cute('rock'))",
+    "z3": {
+      "kb_status": "sat",
+      "kb_not_query_status": "sat",
+      "kb_query_status": "sat",
+      "reasons": {}
+    },
+    "prediction": "Uncertain",
+    "gold_label": "True",
+    "is_correct": false,
+    "process_record": "",
+    "error": ""
+  },
+  {
+    "id": 20,
+    "premises": [
+      "All rabbits are cute. ",
+      "Some turtles exist. ",
+      "An animal is either a rabbit or a squirrel.",
+      "If something is skittish, then it is not still.",
+      "All squirrels are skittish.",
+      "Rock is still."
+    ],
+    "conclusion": "If Rock is not both a turtle and a squirrel, then Rock is either cute or skittish.",
+    "premises_fol": [
+      "∀x (Rabbit(x) → Cute(x))",
+      "∃x (Turtle(x))",
+      "∀x (Animal(x) → (Rabbit(x) ∨ Squirrel(x)))",
+      "∀x (Skittish(x) → ¬Still(x))",
+      "∀x (Squirrel(x) → Skittish(x))",
+      "Still('rock')"
+    ],
+    "conclusion_fol": "¬(Turtle('rock') ∧ Squirrel('rock')) → (Cute('rock') ∨ Skittish('rock'))",
+    "z3": {
+      "kb_status": "sat",
+      "kb_not_query_status": "sat",
+      "kb_query_status": "sat",
+      "reasons": {}
+    },
+    "prediction": "Uncertain",
+    "gold_label": "True",
+    "is_correct": false,
+    "process_record": "",
+    "error": ""
+  },
+  {
+    "id": 21,
+    "premises": [
+      "All rabbits are cute. ",
+      "Some turtles exist. ",
+      "An animal is either a rabbit or a squirrel.",
+      "If something is skittish, then it is not still.",
+      "All squirrels are skittish.",
+      "Rock is still."
+    ],
+    "conclusion": "If Rock is cute and still, then Rock is a turtle and skittish.",
+    "premises_fol": [
+      "∀x (Rabbit(x) → Cute(x))",
+      "∃x (Turtle(x))",
+      "∀x (Animal(x) → (Rabbit(x) ∨ Squirrel(x)))",
+      "∀x (Skittish(x) → ¬Still(x))",
+      "∀x (Squirrel(x) → Skittish(x))",
+      "Still('rock')"
+    ],
+    "conclusion_fol": "(Cute('rock') ∧ Still('rock')) → (Turtle('rock') ∧ Skittish('rock'))",
+    "z3": {
+      "kb_status": "sat",
+      "kb_not_query_status": "sat",
+      "kb_query_status": "sat",
+      "reasons": {}
+    },
+    "prediction": "Uncertain",
+    "gold_label": "False",
+    "is_correct": false,
+    "process_record": "",
+    "error": ""
+  },
+  {
+    "id": 22,
+    "premises": [
+      "\"Stranger Things\" is a popular Netflix show.",
+      "If a Netflix show is popular, Karen will binge-watch it.",
+      "If and only if Karen binge-watches a Netflix show, she will download it.",
+      "Karen does not download \"Black Mirror\".",
+      "\"Black Mirror\" is a Netflix show.",
+      "If Karen binge-watches a Netflix show, she will share it to Lisa."
+    ],
+    "conclusion": "Karen will share \"Stranger Things\" to Lisa.",
+    "premises_fol": [
+      "(NetflixShow('stranger_things') ∧ Popular('stranger_things'))",
+      "∀x ((NetflixShow(x) ∧ Popular(x)) → BingeWatches('karen', x))",
+      "∀x (NetflixShow(x) → (BingeWatches('karen', x) ↔ Downloads('karen', x)))",
+      "¬Downloads('karen', 'black_mirror')",
+      "NetflixShow('black_mirror')",
+      "∀x ((NetflixShow(x) ∧ BingeWatches('karen', x)) → SharesWith('karen', x, 'lisa'))"
+    ],
+    "conclusion_fol": "SharesWith('karen', 'stranger_things', 'lisa')",
+    "z3": {
+      "kb_status": "sat",
+      "kb_not_query_status": "unsat",
+      "kb_query_status": "sat",
+      "reasons": {}
+    },
+    "prediction": "True",
+    "gold_label": "True",
+    "is_correct": true,
+    "process_record": "",
+    "error": ""
+  },
+  {
+    "id": 23,
+    "premises": [
+      "\"Stranger Things\" is a popular Netflix show.",
+      "If a Netflix show is popular, Karen will binge-watch it.",
+      "If and only if Karen binge-watches a Netflix show, she will download it.",
+      "Karen does not download \"Black Mirror\".",
+      "\"Black Mirror\" is a Netflix show.",
+      "If Karen binge-watches a Netflix show, she will share it to Lisa."
+    ],
+    "conclusion": "\"Black Mirror\" is popular.",
+    "premises_fol": [
+      "(NetflixShow('stranger_things') ∧ Popular('stranger_things'))",
+      "∀x ((NetflixShow(x) ∧ Popular(x)) → BingeWatches('karen', x))",
+      "∀x (NetflixShow(x) → (BingeWatches('karen', x) ↔ Downloads('karen', x)))",
+      "¬Downloads('karen', 'black_mirror')",
+      "NetflixShow('black_mirror')",
+      "∀x ((NetflixShow(x) ∧ BingeWatches('karen', x)) → SharesWith('karen', x, 'lisa'))"
+    ],
+    "conclusion_fol": "Popular('black_mirror')",
+    "z3": {
+      "kb_status": "sat",
+      "kb_not_query_status": "sat",
+      "kb_query_status": "unsat",
+      "reasons": {}
+    },
+    "prediction": "False",
+    "gold_label": "False",
+    "is_correct": true,
+    "process_record": "",
+    "error": ""
+  },
+  {
+    "id": 24,
+    "premises": [
+      "\"Stranger Things\" is a popular Netflix show.",
+      "If a Netflix show is popular, Karen will binge-watch it.",
+      "If and only if Karen binge-watches a Netflix show, she will download it.",
+      "Karen does not download \"Black Mirror\".",
+      "\"Black Mirror\" is a Netflix show.",
+      "If Karen binge-watches a Netflix show, she will share it to Lisa."
+    ],
+    "conclusion": "Karen will share \"Black Mirror\" to Lisa.",
+    "premises_fol": [
+      "(NetflixShow('stranger_things') ∧ Popular('stranger_things'))",
+      "∀x ((NetflixShow(x) ∧ Popular(x)) → BingeWatches('karen', x))",
+      "∀x (NetflixShow(x) → (BingeWatches('karen', x) ↔ Downloads('karen', x)))",
+      "¬Downloads('karen', 'black_mirror')",
+      "NetflixShow('black_mirror')",
+      "∀x ((NetflixShow(x) ∧ BingeWatches('karen', x)) → SharesWith('karen', x, 'lisa'))"
+    ],
+    "conclusion_fol": "SharesWith('karen', 'black_mirror', 'lisa')",
+    "z3": {
+      "kb_status": "sat",
+      "kb_not_query_status": "sat",
+      "kb_query_status": "sat",
+      "reasons": {}
+    },
+    "prediction": "Uncertain",
+    "gold_label": "Uncertain",
+    "is_correct": true,
+    "process_record": "",
+    "error": ""
+  },
+  {
+    "id": 25,
+    "premises": [
+      "Beijing is the capital of the People's Republic of China. ",
+      "Beijing is the world's most populous national capital city.",
+      "Beijing is located in Northern China.",
+      "Beijing hosted the 2008 Summer Olympics and 2008 Summer Paralympics Games.",
+      "Beijing has hosted both the Summer and Winter Olympics, along with the Summer and Winter Paralympics",
+      "Many of Beijing's 91 universities consistently rank among the best in the Asia-Pacific and the world."
+    ],
+    "conclusion": "Beijing has hosted both the 2008 Summer Olympics and a winter olympics.",
+    "premises_fol": [
+      "CapitalOf('beijing', 'peoples_republic_of_china')",
+      "MostPopulousNationalCapital('beijing')",
+      "LocatedIn('beijing', 'northern_china')",
+      "(Hosted('beijing', 'summer_olympics_2008') ∧ Hosted('beijing', 'summer_paralympics_2008'))",
+      "((∃x (SummerOlympics(x) ∧ Hosted('beijing', x)) ∧ ∃x (WinterOlympics(x) ∧ Hosted('beijing', x))) ∧ (∃x (SummerParalympics(x) ∧ Hosted('beijing', x)) ∧ ∃x (WinterParalympics(x) ∧ Hosted('beijing', x))))",
+      "(HasExactly91Universities('beijing') ∧ ManyUniversitiesConsistentlyRankAmongBestInAsiaPacificAndWorld('beijing'))"
+    ],
+    "conclusion_fol": "(Hosted('beijing', 'summer_olympics_2008') ∧ ∃x (WinterOlympics(x) ∧ Hosted('beijing', x)))",
+    "z3": {
+      "kb_status": "sat",
+      "kb_not_query_status": "unsat",
+      "kb_query_status": "sat",
+      "reasons": {}
+    },
+    "prediction": "True",
+    "gold_label": "True",
+    "is_correct": true,
+    "process_record": "",
+    "error": ""
+  },
+  {
+    "id": 26,
+    "premises": [
+      "Beijing is the capital of the People's Republic of China. ",
+      "Beijing is the world's most populous national capital city.",
+      "Beijing is located in Northern China.",
+      "Beijing hosted the 2008 Summer Olympics and 2008 Summer Paralympics Games.",
+      "Beijing has hosted both the Summer and Winter Olympics, along with the Summer and Winter Paralympics",
+      "Many of Beijing's 91 universities consistently rank among the best in the Asia-Pacific and the world."
+    ],
+    "conclusion": "Beijing is located in southern China.",
+    "premises_fol": [
+      "CapitalOf('beijing', 'peoples_republic_of_china')",
+      "MostPopulousNationalCapital('beijing')",
+      "LocatedIn('beijing', 'northern_china')",
+      "(Hosted('beijing', 'summer_olympics_2008') ∧ Hosted('beijing', 'summer_paralympics_2008'))",
+      "((∃x (SummerOlympics(x) ∧ Hosted('beijing', x)) ∧ ∃x (WinterOlympics(x) ∧ Hosted('beijing', x))) ∧ (∃x (SummerParalympics(x) ∧ Hosted('beijing', x)) ∧ ∃x (WinterParalympics(x) ∧ Hosted('beijing', x))))",
+      "(HasExactly91Universities('beijing') ∧ ManyUniversitiesConsistentlyRankAmongBestInAsiaPacificAndWorld('beijing'))"
+    ],
+    "conclusion_fol": "LocatedIn('beijing', 'southern_china')",
+    "z3": {
+      "kb_status": "sat",
+      "kb_not_query_status": "sat",
+      "kb_query_status": "sat",
+      "reasons": {}
+    },
+    "prediction": "Uncertain",
+    "gold_label": "Uncertain",
+    "is_correct": true,
+    "process_record": "",
+    "error": ""
+  },
+  {
+    "id": 27,
+    "premises": [
+      "Beijing is the capital of the People's Republic of China. ",
+      "Beijing is the world's most populous national capital city.",
+      "Beijing is located in Northern China.",
+      "Beijing hosted the 2008 Summer Olympics and 2008 Summer Paralympics Games.",
+      "Beijing has hosted both the Summer and Winter Olympics, along with the Summer and Winter Paralympics",
+      "Many of Beijing's 91 universities consistently rank among the best in the Asia-Pacific and the world."
+    ],
+    "conclusion": "Beijing is the second largest Chinese city by urban population.",
+    "premises_fol": [
+      "CapitalOf('beijing', 'peoples_republic_of_china')",
+      "MostPopulousNationalCapital('beijing')",
+      "LocatedIn('beijing', 'northern_china')",
+      "(Hosted('beijing', 'summer_olympics_2008') ∧ Hosted('beijing', 'summer_paralympics_2008'))",
+      "((∃x (SummerOlympics(x) ∧ Hosted('beijing', x)) ∧ ∃x (WinterOlympics(x) ∧ Hosted('beijing', x))) ∧ (∃x (SummerParalympics(x) ∧ Hosted('beijing', x)) ∧ ∃x (WinterParalympics(x) ∧ Hosted('beijing', x))))",
+      "(HasExactly91Universities('beijing') ∧ ManyUniversitiesConsistentlyRankAmongBestInAsiaPacificAndWorld('beijing'))"
+    ],
+    "conclusion_fol": "SecondLargestChineseCityByUrbanPopulation('beijing')",
+    "z3": {
+      "kb_status": "sat",
+      "kb_not_query_status": "sat",
+      "kb_query_status": "sat",
+      "reasons": {}
+    },
+    "prediction": "Uncertain",
+    "gold_label": "Uncertain",
+    "is_correct": true,
+    "process_record": "",
+    "error": ""
+  },
+  {
+    "id": 28,
+    "premises": [
+      "All aliens are extraterrestrial.",
+      "If someone is from Mars, then they are aliens.",
+      "No extraterrestrial is human.",
+      "Everyone from Earth is a human.",
+      "Marvin cannot be from Earth and from Mars.",
+      "If Marvin is not from Earth, then Marvin is an extraterrestrial."
+    ],
+    "conclusion": "Marvin is an alien.",
+    "premises_fol": [
+      "∀x (Alien(x) → Extraterrestrial(x))",
+      "∀x (From(x, 'mars') → Alien(x))",
+      "∀x (Extraterrestrial(x) → ¬Human(x))",
+      "∀x (From(x, 'earth') → Human(x))",
+      "¬(From('marvin', 'earth') ∧ From('marvin', 'mars'))",
+      "¬From('marvin', 'earth') → Extraterrestrial('marvin')"
+    ],
+    "conclusion_fol": "Alien('marvin')",
+    "z3": {
+      "kb_status": "sat",
+      "kb_not_query_status": "sat",
+      "kb_query_status": "sat",
+      "reasons": {}
+    },
+    "prediction": "Uncertain",
+    "gold_label": "False",
+    "is_correct": false,
+    "process_record": "",
+    "error": ""
+  },
+  {
+    "id": 29,
+    "premises": [
+      "All aliens are extraterrestrial.",
+      "If someone is from Mars, then they are aliens.",
+      "No extraterrestrial is human.",
+      "Everyone from Earth is a human.",
+      "Marvin cannot be from Earth and from Mars.",
+      "If Marvin is not from Earth, then Marvin is an extraterrestrial."
+    ],
+    "conclusion": "Marvin is neither a human nor from Mars.",
+    "premises_fol": [
+      "∀x (Alien(x) → Extraterrestrial(x))",
+      "∀x (From(x, 'mars') → Alien(x))",
+      "∀x (Extraterrestrial(x) → ¬Human(x))",
+      "∀x (From(x, 'earth') → Human(x))",
+      "¬(From('marvin', 'earth') ∧ From('marvin', 'mars'))",
+      "¬From('marvin', 'earth') → Extraterrestrial('marvin')"
+    ],
+    "conclusion_fol": "(¬Human('marvin') ∧ ¬From('marvin', 'mars'))",
+    "z3": {
+      "kb_status": "sat",
+      "kb_not_query_status": "sat",
+      "kb_query_status": "sat",
+      "reasons": {}
+    },
+    "prediction": "Uncertain",
+    "gold_label": "True",
+    "is_correct": false,
+    "process_record": "",
+    "error": ""
+  },
+  {
+    "id": 30,
+    "premises": [
+      "All aliens are extraterrestrial.",
+      "If someone is from Mars, then they are aliens.",
+      "No extraterrestrial is human.",
+      "Everyone from Earth is a human.",
+      "Marvin cannot be from Earth and from Mars.",
+      "If Marvin is not from Earth, then Marvin is an extraterrestrial."
+    ],
+    "conclusion": "If Marvin is not from Mars, then Marvin is a human.",
+    "premises_fol": [
+      "∀x (Alien(x) → Extraterrestrial(x))",
+      "∀x (From(x, 'mars') → Alien(x))",
+      "∀x (Extraterrestrial(x) → ¬Human(x))",
+      "∀x (From(x, 'earth') → Human(x))",
+      "¬(From('marvin', 'earth') ∧ From('marvin', 'mars'))",
+      "¬From('marvin', 'earth') → Extraterrestrial('marvin')"
+    ],
+    "conclusion_fol": "¬From('marvin', 'mars') → Human('marvin')",
+    "z3": {
+      "kb_status": "sat",
+      "kb_not_query_status": "sat",
+      "kb_query_status": "sat",
+      "reasons": {}
+    },
+    "prediction": "Uncertain",
+    "gold_label": "Uncertain",
+    "is_correct": true,
+    "process_record": "",
+    "error": ""
+  },
+  {
+    "id": 31,
+    "premises": [
+      "A person is either a Grand Slam champion or an Oscar-nominated actor.",
+      "All people who are Grand Slam champions are professional tennis players.",
+      "All Oscar-nominated actors are celebrities.",
+      "All professional tennis players are athletes.",
+      "If a person is a celebrity then they are well paid.",
+      "If a person is an athlete then they are famous.",
+      "All well-paid people live in tax havens.",
+      "If Djokovic is famous and is an athlete, then Djokovic lives in well paid."
+    ],
+    "conclusion": "Djokovic is a Grand Slam champion.",
+    "premises_fol": [
+      "∀x (GrandSlamChampion(x) ∨ OscarNominatedActor(x))",
+      "∀x (GrandSlamChampion(x) → ProfessionalTennisPlayer(x))",
+      "∀x (OscarNominatedActor(x) → Celebrity(x))",
+      "∀x (ProfessionalTennisPlayer(x) → Athlete(x))",
+      "∀x (Celebrity(x) → WellPaid(x))",
+      "∀x (Athlete(x) → Famous(x))",
+      "∀x (WellPaid(x) → LivesInTaxHaven(x))",
+      "(Famous('djokovic') ∧ Athlete('djokovic')) → WellPaid('djokovic')"
+    ],
+    "conclusion_fol": "GrandSlamChampion('djokovic')",
+    "z3": {
+      "kb_status": "sat",
+      "kb_not_query_status": "sat",
+      "kb_query_status": "sat",
+      "reasons": {}
+    },
+    "prediction": "Uncertain",
+    "gold_label": "Uncertain",
+    "is_correct": true,
+    "process_record": "",
+    "error": ""
+  },
+  {
+    "id": 32,
+    "premises": [
+      "A person is either a Grand Slam champion or an Oscar-nominated actor.",
+      "All people who are Grand Slam champions are professional tennis players.",
+      "All Oscar-nominated actors are celebrities.",
+      "All professional tennis players are athletes.",
+      "If a person is a celebrity then they are well paid.",
+      "If a person is an athlete then they are famous.",
+      "All well-paid people live in tax havens.",
+      "If Djokovic is famous and is an athlete, then Djokovic lives in well paid."
+    ],
+    "conclusion": "Djokovic lives in a tax haven.",
+    "premises_fol": [
+      "∀x (GrandSlamChampion(x) ∨ OscarNominatedActor(x))",
+      "∀x (GrandSlamChampion(x) → ProfessionalTennisPlayer(x))",
+      "∀x (OscarNominatedActor(x) → Celebrity(x))",
+      "∀x (ProfessionalTennisPlayer(x) → Athlete(x))",
+      "∀x (Celebrity(x) → WellPaid(x))",
+      "∀x (Athlete(x) → Famous(x))",
+      "∀x (WellPaid(x) → LivesInTaxHaven(x))",
+      "(Famous('djokovic') ∧ Athlete('djokovic')) → WellPaid('djokovic')"
+    ],
+    "conclusion_fol": "LivesInTaxHaven('djokovic')",
+    "z3": {
+      "kb_status": "sat",
+      "kb_not_query_status": "unsat",
+      "kb_query_status": "sat",
+      "reasons": {}
+    },
+    "prediction": "True",
+    "gold_label": "True",
+    "is_correct": true,
+    "process_record": "",
+    "error": ""
+  },
+  {
+    "id": 33,
+    "premises": [
+      "A person is either a Grand Slam champion or an Oscar-nominated actor.",
+      "All people who are Grand Slam champions are professional tennis players.",
+      "All Oscar-nominated actors are celebrities.",
+      "All professional tennis players are athletes.",
+      "If a person is a celebrity then they are well paid.",
+      "If a person is an athlete then they are famous.",
+      "All well-paid people live in tax havens.",
+      "If Djokovic is famous and is an athlete, then Djokovic lives in well paid."
+    ],
+    "conclusion": "Djokovic does not live in a tax haven.",
+    "premises_fol": [
+      "∀x (GrandSlamChampion(x) ∨ OscarNominatedActor(x))",
+      "∀x (GrandSlamChampion(x) → ProfessionalTennisPlayer(x))",
+      "∀x (OscarNominatedActor(x) → Celebrity(x))",
+      "∀x (ProfessionalTennisPlayer(x) → Athlete(x))",
+      "∀x (Celebrity(x) → WellPaid(x))",
+      "∀x (Athlete(x) → Famous(x))",
+      "∀x (WellPaid(x) → LivesInTaxHaven(x))",
+      "(Famous('djokovic') ∧ Athlete('djokovic')) → WellPaid('djokovic')"
+    ],
+    "conclusion_fol": "¬LivesInTaxHaven('djokovic')",
+    "z3": {
+      "kb_status": "sat",
+      "kb_not_query_status": "sat",
+      "kb_query_status": "unsat",
+      "reasons": {}
+    },
+    "prediction": "False",
+    "gold_label": "False",
+    "is_correct": true,
+    "process_record": "",
+    "error": ""
+  },
+  {
+    "id": 34,
+    "premises": [
+      "Diamond Mine is a professional wrestling stable, formed in WWE.",
+      "Roderick Strong leads Diamond Mine.",
+      "Diamond Mine includes the Creed Brothers, and Ivy Nile.",
+      "Imperium has a feud with Diamond Mine."
+    ],
+    "conclusion": "Roderick strong leads a professional wrestling stable.",
+    "premises_fol": [
+      "(ProfessionalWrestlingStable('diamond_mine') ∧ FormedIn('diamond_mine', 'wwe'))",
+      "Leads('roderick_strong', 'diamond_mine')",
+      "(Includes('diamond_mine', 'creed_brothers') ∧ Includes('diamond_mine', 'ivy_nile'))",
+      "FeudsWith('imperium', 'diamond_mine')"
+    ],
+    "conclusion_fol": "∃x (ProfessionalWrestlingStable(x) ∧ Leads('roderick_strong', x))",
+    "z3": {
+      "kb_status": "sat",
+      "kb_not_query_status": "unsat",
+      "kb_query_status": "sat",
+      "reasons": {}
+    },
+    "prediction": "True",
+    "gold_label": "True",
+    "is_correct": true,
+    "process_record": "",
+    "error": ""
+  },
+  {
+    "id": 35,
+    "premises": [
+      "Diamond Mine is a professional wrestling stable, formed in WWE.",
+      "Roderick Strong leads Diamond Mine.",
+      "Diamond Mine includes the Creed Brothers, and Ivy Nile.",
+      "Imperium has a feud with Diamond Mine."
+    ],
+    "conclusion": "Roderick strong leads the Creed Brothers.",
+    "premises_fol": [
+      "(ProfessionalWrestlingStable('diamond_mine') ∧ FormedIn('diamond_mine', 'wwe'))",
+      "Leads('roderick_strong', 'diamond_mine')",
+      "(Includes('diamond_mine', 'creed_brothers') ∧ Includes('diamond_mine', 'ivy_nile'))",
+      "FeudsWith('imperium', 'diamond_mine')"
+    ],
+    "conclusion_fol": "Leads('roderick_strong', 'creed_brothers')",
+    "z3": {
+      "kb_status": "sat",
+      "kb_not_query_status": "sat",
+      "kb_query_status": "sat",
+      "reasons": {}
+    },
+    "prediction": "Uncertain",
+    "gold_label": "Uncertain",
+    "is_correct": true,
+    "process_record": "",
+    "error": ""
+  },
+  {
+    "id": 36,
+    "premises": [
+      "Diamond Mine is a professional wrestling stable, formed in WWE.",
+      "Roderick Strong leads Diamond Mine.",
+      "Diamond Mine includes the Creed Brothers, and Ivy Nile.",
+      "Imperium has a feud with Diamond Mine."
+    ],
+    "conclusion": "Imperium doesn't have a feud with a professional wrestling stable that includes Ivy Nile.",
+    "premises_fol": [
+      "(ProfessionalWrestlingStable('diamond_mine') ∧ FormedIn('diamond_mine', 'wwe'))",
+      "Leads('roderick_strong', 'diamond_mine')",
+      "(Includes('diamond_mine', 'creed_brothers') ∧ Includes('diamond_mine', 'ivy_nile'))",
+      "FeudsWith('imperium', 'diamond_mine')"
+    ],
+    "conclusion_fol": "¬∃x ((ProfessionalWrestlingStable(x) ∧ Includes(x, 'ivy_nile')) ∧ FeudsWith('imperium', x))",
+    "z3": {
+      "kb_status": "sat",
+      "kb_not_query_status": "sat",
+      "kb_query_status": "unsat",
+      "reasons": {}
+    },
+    "prediction": "False",
+    "gold_label": "False",
+    "is_correct": true,
+    "process_record": "",
+    "error": ""
+  },
+  {
+    "id": 37,
+    "premises": [
+      "Symphony No. 9 is a music piece.",
+      "Composers write music pieces.",
+      "Beethoven wrote Symphony No. 9.",
+      "Vienna Music Society premiered Symphony No. 9.",
+      "Vienna Music Society is an orchestra.",
+      "Beethoven leads the Vienna Music Society.",
+      "Orchestras are led by conductors."
+    ],
+    "conclusion": "Beethoven is a composer.",
+    "premises_fol": [
+      "MusicPiece('symphony_no_9')",
+      "∀x (Composer(x) → ∃y (MusicPiece(y) ∧ Writes(x, y)))",
+      "Writes('beethoven', 'symphony_no_9')",
+      "Premiered('vienna_music_society', 'symphony_no_9')",
+      "Orchestra('vienna_music_society')",
+      "Leads('beethoven', 'vienna_music_society')",
+      "∀x (Orchestra(x) → ∃y (Conductor(y) ∧ Leads(y, x)))"
+    ],
+    "conclusion_fol": "Composer('beethoven')",
+    "z3": {
+      "kb_status": "sat",
+      "kb_not_query_status": "sat",
+      "kb_query_status": "sat",
+      "reasons": {}
+    },
+    "prediction": "Uncertain",
+    "gold_label": "True",
+    "is_correct": false,
+    "process_record": "",
+    "error": ""
+  },
+  {
+    "id": 38,
+    "premises": [
+      "Symphony No. 9 is a music piece.",
+      "Composers write music pieces.",
+      "Beethoven wrote Symphony No. 9.",
+      "Vienna Music Society premiered Symphony No. 9.",
+      "Vienna Music Society is an orchestra.",
+      "Beethoven leads the Vienna Music Society.",
+      "Orchestras are led by conductors."
+    ],
+    "conclusion": "Some orchestras premiered music pieces.",
+    "premises_fol": [
+      "MusicPiece('symphony_no_9')",
+      "∀x (Composer(x) → ∃y (MusicPiece(y) ∧ Writes(x, y)))",
+      "Writes('beethoven', 'symphony_no_9')",
+      "Premiered('vienna_music_society', 'symphony_no_9')",
+      "Orchestra('vienna_music_society')",
+      "Leads('beethoven', 'vienna_music_society')",
+      "∀x (Orchestra(x) → ∃y (Conductor(y) ∧ Leads(y, x)))"
+    ],
+    "conclusion_fol": "∃x (∃y ((Orchestra(x) ∧ MusicPiece(y)) ∧ Premiered(x, y)))",
+    "z3": {
+      "kb_status": "sat",
+      "kb_not_query_status": "unsat",
+      "kb_query_status": "sat",
+      "reasons": {}
+    },
+    "prediction": "True",
+    "gold_label": "True",
+    "is_correct": true,
+    "process_record": "",
+    "error": ""
+  },
+  {
+    "id": 39,
+    "premises": [
+      "Symphony No. 9 is a music piece.",
+      "Composers write music pieces.",
+      "Beethoven wrote Symphony No. 9.",
+      "Vienna Music Society premiered Symphony No. 9.",
+      "Vienna Music Society is an orchestra.",
+      "Beethoven leads the Vienna Music Society.",
+      "Orchestras are led by conductors."
+    ],
+    "conclusion": "Beethoven is not a conductor.",
+    "premises_fol": [
+      "MusicPiece('symphony_no_9')",
+      "∀x (Composer(x) → ∃y (MusicPiece(y) ∧ Writes(x, y)))",
+      "Writes('beethoven', 'symphony_no_9')",
+      "Premiered('vienna_music_society', 'symphony_no_9')",
+      "Orchestra('vienna_music_society')",
+      "Leads('beethoven', 'vienna_music_society')",
+      "∀x (Orchestra(x) → ∃y (Conductor(y) ∧ Leads(y, x)))"
+    ],
+    "conclusion_fol": "¬Conductor('beethoven')",
+    "z3": {
+      "kb_status": "sat",
+      "kb_not_query_status": "sat",
+      "kb_query_status": "sat",
+      "reasons": {}
+    },
+    "prediction": "Uncertain",
+    "gold_label": "False",
+    "is_correct": false,
+    "process_record": "",
+    "error": ""
+  },
+  {
+    "id": 40,
+    "premises": [
+      "All of Zaha Hadid's design styles are timeless.",
+      "No mass product design is timeless.",
+      "Either Zaha Hadid's design style or Kelly Wearstler's design style. ",
+      "All of Kelly Wearstler's design styles are evocative.",
+      "All of Kelly Wearstler's design styles are dreamy.",
+      "If a design by Max is timeless, then a design by Max is a mass product design and evocative."
+    ],
+    "conclusion": "A design by Max is a mass product design.",
+    "premises_fol": [
+      "∀x (ZahaHadidDesignStyle(x) → Timeless(x))",
+      "∀x (MassProductDesign(x) → ¬Timeless(x))",
+      "∃x (DesignByMax(x) ∧ (ZahaHadidDesignStyle(x) ∨ KellyWearstlerDesignStyle(x)))",
+      "∀x (KellyWearstlerDesignStyle(x) → Evocative(x))",
+      "∀x (KellyWearstlerDesignStyle(x) → Dreamy(x))",
+      "∀x ((DesignByMax(x) ∧ Timeless(x)) → (MassProductDesign(x) ∧ Evocative(x)))"
+    ],
+    "conclusion_fol": "∃x (DesignByMax(x) ∧ MassProductDesign(x))",
+    "z3": {
+      "kb_status": "sat",
+      "kb_not_query_status": "sat",
+      "kb_query_status": "sat",
+      "reasons": {}
+    },
+    "prediction": "Uncertain",
+    "gold_label": "Uncertain",
+    "is_correct": true,
+    "process_record": "",
+    "error": ""
+  },
+  {
+    "id": 41,
+    "premises": [
+      "All of Zaha Hadid's design styles are timeless.",
+      "No mass product design is timeless.",
+      "Either Zaha Hadid's design style or Kelly Wearstler's design style. ",
+      "All of Kelly Wearstler's design styles are evocative.",
+      "All of Kelly Wearstler's design styles are dreamy.",
+      "If a design by Max is timeless, then a design by Max is a mass product design and evocative."
+    ],
+    "conclusion": "A design by Max is evocative and dreamy.",
+    "premises_fol": [
+      "∀x (ZahaHadidDesignStyle(x) → Timeless(x))",
+      "∀x (MassProductDesign(x) → ¬Timeless(x))",
+      "∃x (DesignByMax(x) ∧ (ZahaHadidDesignStyle(x) ∨ KellyWearstlerDesignStyle(x)))",
+      "∀x (KellyWearstlerDesignStyle(x) → Evocative(x))",
+      "∀x (KellyWearstlerDesignStyle(x) → Dreamy(x))",
+      "∀x ((DesignByMax(x) ∧ Timeless(x)) → (MassProductDesign(x) ∧ Evocative(x)))"
+    ],
+    "conclusion_fol": "∃x (DesignByMax(x) ∧ (Evocative(x) ∧ Dreamy(x)))",
+    "z3": {
+      "kb_status": "sat",
+      "kb_not_query_status": "unsat",
+      "kb_query_status": "sat",
+      "reasons": {}
+    },
+    "prediction": "True",
+    "gold_label": "True",
+    "is_correct": true,
+    "process_record": "",
+    "error": ""
+  },
+  {
+    "id": 42,
+    "premises": [
+      "All of Zaha Hadid's design styles are timeless.",
+      "No mass product design is timeless.",
+      "Either Zaha Hadid's design style or Kelly Wearstler's design style. ",
+      "All of Kelly Wearstler's design styles are evocative.",
+      "All of Kelly Wearstler's design styles are dreamy.",
+      "If a design by Max is timeless, then a design by Max is a mass product design and evocative."
+    ],
+    "conclusion": "A design by Max is either evocative or dreamy.",
+    "premises_fol": [
+      "∀x (ZahaHadidDesignStyle(x) → Timeless(x))",
+      "∀x (MassProductDesign(x) → ¬Timeless(x))",
+      "∃x (DesignByMax(x) ∧ (ZahaHadidDesignStyle(x) ∨ KellyWearstlerDesignStyle(x)))",
+      "∀x (KellyWearstlerDesignStyle(x) → Evocative(x))",
+      "∀x (KellyWearstlerDesignStyle(x) → Dreamy(x))",
+      "∀x ((DesignByMax(x) ∧ Timeless(x)) → (MassProductDesign(x) ∧ Evocative(x)))"
+    ],
+    "conclusion_fol": "∃x (DesignByMax(x) ∧ (Evocative(x) ∨ Dreamy(x)))",
+    "z3": {
+      "kb_status": "sat",
+      "kb_not_query_status": "unsat",
+      "kb_query_status": "sat",
+      "reasons": {}
+    },
+    "prediction": "True",
+    "gold_label": "False",
+    "is_correct": false,
+    "process_record": "",
+    "error": ""
+  },
+  {
+    "id": 43,
+    "premises": [
+      "If a player is ranked highly by the Women's Tennis Association, then they are among the most active players in major tennis. ",
+      "Everyone who lost to Iga Świątek is ranked highly by the Women's Tennis Association.",
+      "All female tennis players at Roland Garros 2022 lost to Iga Świątek.",
+      "Either female tennis players at Roland Garros 2022 or male tennis players at Roland Garros 2022. ",
+      "All male tennis players at Roland Garros 2022 lost to Rafael Nadal.",
+      "If Coco Gauff is a player who is ranked highly by the Women's Tennis Association or a player who lost to Rafael Nadal, then Coco Gauff is not a male tennis player at Roland Garros 2022."
+    ],
+    "conclusion": "Coco Gauff is among the most active players in major tennis.",
+    "premises_fol": [
+      "∀x (HighlyRankedByWTA(x) → MostActiveMajorTennisPlayer(x))",
+      "∀x (LostTo(x, 'iga_swiatek') → HighlyRankedByWTA(x))",
+      "∀x (FemaleRolandGarros2022Player(x) → LostTo(x, 'iga_swiatek'))",
+      "(FemaleRolandGarros2022Player('coco_gauff') ∨ MaleRolandGarros2022Player('coco_gauff'))",
+      "∀x (MaleRolandGarros2022Player(x) → LostTo(x, 'rafael_nadal'))",
+      "(HighlyRankedByWTA('coco_gauff') ∨ LostTo('coco_gauff', 'rafael_nadal')) → ¬MaleRolandGarros2022Player('coco_gauff')"
+    ],
+    "conclusion_fol": "MostActiveMajorTennisPlayer('coco_gauff')",
+    "z3": {
+      "kb_status": "sat",
+      "kb_not_query_status": "unsat",
+      "kb_query_status": "sat",
+      "reasons": {}
+    },
+    "prediction": "True",
+    "gold_label": "True",
+    "is_correct": true,
+    "process_record": "",
+    "error": ""
+  },
+  {
+    "id": 44,
+    "premises": [
+      "If a player is ranked highly by the Women's Tennis Association, then they are among the most active players in major tennis. ",
+      "Everyone who lost to Iga Świątek is ranked highly by the Women's Tennis Association.",
+      "All female tennis players at Roland Garros 2022 lost to Iga Świątek.",
+      "Either female tennis players at Roland Garros 2022 or male tennis players at Roland Garros 2022. ",
+      "All male tennis players at Roland Garros 2022 lost to Rafael Nadal.",
+      "If Coco Gauff is a player who is ranked highly by the Women's Tennis Association or a player who lost to Rafael Nadal, then Coco Gauff is not a male tennis player at Roland Garros 2022."
+    ],
+    "conclusion": "Coco Gauff has lost to Rafael Nadal.",
+    "premises_fol": [
+      "∀x (HighlyRankedByWTA(x) → MostActiveMajorTennisPlayer(x))",
+      "∀x (LostTo(x, 'iga_swiatek') → HighlyRankedByWTA(x))",
+      "∀x (FemaleRolandGarros2022Player(x) → LostTo(x, 'iga_swiatek'))",
+      "(FemaleRolandGarros2022Player('coco_gauff') ∨ MaleRolandGarros2022Player('coco_gauff'))",
+      "∀x (MaleRolandGarros2022Player(x) → LostTo(x, 'rafael_nadal'))",
+      "(HighlyRankedByWTA('coco_gauff') ∨ LostTo('coco_gauff', 'rafael_nadal')) → ¬MaleRolandGarros2022Player('coco_gauff')"
+    ],
+    "conclusion_fol": "LostTo('coco_gauff', 'rafael_nadal')",
+    "z3": {
+      "kb_status": "sat",
+      "kb_not_query_status": "sat",
+      "kb_query_status": "sat",
+      "reasons": {}
+    },
+    "prediction": "Uncertain",
+    "gold_label": "Uncertain",
+    "is_correct": true,
+    "process_record": "",
+    "error": ""
+  },
+  {
+    "id": 45,
+    "premises": [
+      "If a player is ranked highly by the Women's Tennis Association, then they are among the most active players in major tennis. ",
+      "Everyone who lost to Iga Świątek is ranked highly by the Women's Tennis Association.",
+      "All female tennis players at Roland Garros 2022 lost to Iga Świątek.",
+      "Either female tennis players at Roland Garros 2022 or male tennis players at Roland Garros 2022. ",
+      "All male tennis players at Roland Garros 2022 lost to Rafael Nadal.",
+      "If Coco Gauff is a player who is ranked highly by the Women's Tennis Association or a player who lost to Rafael Nadal, then Coco Gauff is not a male tennis player at Roland Garros 2022."
+    ],
+    "conclusion": "Coco Gauff is not a player who lost to Iga Świątek or one of the most active players in major tennis.",
+    "premises_fol": [
+      "∀x (HighlyRankedByWTA(x) → MostActiveMajorTennisPlayer(x))",
+      "∀x (LostTo(x, 'iga_swiatek') → HighlyRankedByWTA(x))",
+      "∀x (FemaleRolandGarros2022Player(x) → LostTo(x, 'iga_swiatek'))",
+      "(FemaleRolandGarros2022Player('coco_gauff') ∨ MaleRolandGarros2022Player('coco_gauff'))",
+      "∀x (MaleRolandGarros2022Player(x) → LostTo(x, 'rafael_nadal'))",
+      "(HighlyRankedByWTA('coco_gauff') ∨ LostTo('coco_gauff', 'rafael_nadal')) → ¬MaleRolandGarros2022Player('coco_gauff')"
+    ],
+    "conclusion_fol": "¬(LostTo('coco_gauff', 'iga_swiatek') ∨ MostActiveMajorTennisPlayer('coco_gauff'))",
+    "z3": {
+      "kb_status": "sat",
+      "kb_not_query_status": "sat",
+      "kb_query_status": "unsat",
+      "reasons": {}
+    },
+    "prediction": "False",
+    "gold_label": "False",
+    "is_correct": true,
+    "process_record": "",
+    "error": ""
+  },
+  {
+    "id": 46,
+    "premises": [
+      "All cats are mammals.",
+      "Some pets are not mammals."
+    ],
+    "conclusion": "No pets are cats.",
+    "premises_fol": [
+      "∀x (Cat(x) → Mammal(x))",
+      "∃x (Pet(x) ∧ ¬Mammal(x))"
+    ],
+    "conclusion_fol": "∀x (Pet(x) → ¬Cat(x))",
+    "z3": {
+      "kb_status": "sat",
+      "kb_not_query_status": "sat",
+      "kb_query_status": "sat",
+      "reasons": {}
+    },
+    "prediction": "Uncertain",
+    "gold_label": "Uncertain",
+    "is_correct": true,
+    "process_record": "",
+    "error": ""
+  },
+  {
+    "id": 47,
+    "premises": [
+      "[BG] There are four seasons in a year: Spring, Summer, Fall, and Winter.",
+      "All students who want to have a long vacation love summer the most.",
+      "Emma's favorite season is summer.",
+      "Mia's favorite season is not the same as Emma's. ",
+      "James wants to have a long vacation."
+    ],
+    "conclusion": "James's favorite season is summer.",
+    "premises_fol": [
+      "(∀x (Season(x) ↔ (((x = 'spring') ∨ (x = 'summer')) ∨ ((x = 'fall') ∨ (x = 'winter')))) ∧ ((('spring' ≠ 'summer') ∧ ('spring' ≠ 'fall')) ∧ ((('spring' ≠ 'winter') ∧ ('summer' ≠ 'fall')) ∧ (('summer' ≠ 'winter') ∧ ('fall' ≠ 'winter')))))",
+      "∀x ((Student(x) ∧ WantsLongVacation(x)) → (favoriteSeason(x) = 'summer'))",
+      "(favoriteSeason('emma') = 'summer')",
+      "(favoriteSeason('mia') ≠ favoriteSeason('emma'))",
+      "WantsLongVacation('james')"
+    ],
+    "conclusion_fol": "(favoriteSeason('james') = 'summer')",
+    "z3": {
+      "kb_status": "sat",
+      "kb_not_query_status": "sat",
+      "kb_query_status": "sat",
+      "reasons": {}
+    },
+    "prediction": "Uncertain",
+    "gold_label": "True",
+    "is_correct": false,
+    "process_record": "",
+    "error": ""
+  },
+  {
+    "id": 48,
+    "premises": [
+      "[BG] There are four seasons in a year: Spring, Summer, Fall, and Winter.",
+      "All students who want to have a long vacation love summer the most.",
+      "Emma's favorite season is summer.",
+      "Mia's favorite season is not the same as Emma's. ",
+      "James wants to have a long vacation."
+    ],
+    "conclusion": "James's favorite season is fall.",
+    "premises_fol": [
+      "(∀x (Season(x) ↔ (((x = 'spring') ∨ (x = 'summer')) ∨ ((x = 'fall') ∨ (x = 'winter')))) ∧ ((('spring' ≠ 'summer') ∧ ('spring' ≠ 'fall')) ∧ ((('spring' ≠ 'winter') ∧ ('summer' ≠ 'fall')) ∧ (('summer' ≠ 'winter') ∧ ('fall' ≠ 'winter')))))",
+      "∀x ((Student(x) ∧ WantsLongVacation(x)) → (favoriteSeason(x) = 'summer'))",
+      "(favoriteSeason('emma') = 'summer')",
+      "(favoriteSeason('mia') ≠ favoriteSeason('emma'))",
+      "WantsLongVacation('james')"
+    ],
+    "conclusion_fol": "(favoriteSeason('james') = 'fall')",
+    "z3": {
+      "kb_status": "sat",
+      "kb_not_query_status": "sat",
+      "kb_query_status": "sat",
+      "reasons": {}
+    },
+    "prediction": "Uncertain",
+    "gold_label": "False",
+    "is_correct": false,
+    "process_record": "",
+    "error": ""
+  },
+  {
+    "id": 49,
+    "premises": [
+      "[BG] There are four seasons in a year: Spring, Summer, Fall, and Winter.",
+      "All students who want to have a long vacation love summer the most.",
+      "Emma's favorite season is summer.",
+      "Mia's favorite season is not the same as Emma's. ",
+      "James wants to have a long vacation."
+    ],
+    "conclusion": "Mia's favorite season is spring.",
+    "premises_fol": [
+      "(∀x (Season(x) ↔ (((x = 'spring') ∨ (x = 'summer')) ∨ ((x = 'fall') ∨ (x = 'winter')))) ∧ ((('spring' ≠ 'summer') ∧ ('spring' ≠ 'fall')) ∧ ((('spring' ≠ 'winter') ∧ ('summer' ≠ 'fall')) ∧ (('summer' ≠ 'winter') ∧ ('fall' ≠ 'winter')))))",
+      "∀x ((Student(x) ∧ WantsLongVacation(x)) → (favoriteSeason(x) = 'summer'))",
+      "(favoriteSeason('emma') = 'summer')",
+      "(favoriteSeason('mia') ≠ favoriteSeason('emma'))",
+      "WantsLongVacation('james')"
+    ],
+    "conclusion_fol": "(favoriteSeason('mia') = 'spring')",
+    "z3": {
+      "kb_status": "sat",
+      "kb_not_query_status": "sat",
+      "kb_query_status": "sat",
+      "reasons": {}
+    },
+    "prediction": "Uncertain",
+    "gold_label": "Uncertain",
+    "is_correct": true,
+    "process_record": "",
+    "error": ""
+  },
+  {
+    "id": 50,
+    "premises": [
+      "No digital media are analog.",
+      "Every printed text is analog.",
+      "All streaming services are digital.",
+      "If an object is a hardcover book then it is printed text.",
+      "If 1984 is a streaming service, then 1984 is a hardcover book."
+    ],
+    "conclusion": "1984 is printed text.",
+    "premises_fol": [
+      "∀x ((Media(x) ∧ Digital(x)) → ¬Analog(x))",
+      "∀x (PrintedText(x) → Analog(x))",
+      "∀x (StreamingService(x) → Digital(x))",
+      "∀x (HardcoverBook(x) → PrintedText(x))",
+      "StreamingService('book_1984') → HardcoverBook('book_1984')"
+    ],
+    "conclusion_fol": "PrintedText('book_1984')",
+    "z3": {
+      "kb_status": "sat",
+      "kb_not_query_status": "sat",
+      "kb_query_status": "sat",
+      "reasons": {}
+    },
+    "prediction": "Uncertain",
+    "gold_label": "Uncertain",
+    "is_correct": true,
+    "process_record": "",
+    "error": ""
+  }
+]

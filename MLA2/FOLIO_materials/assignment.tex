@@ -1,0 +1,122 @@
+% 编译方式：XeLaTeX
+\documentclass[12pt,a4paper]{article}
+\usepackage[UTF8]{ctex}
+\usepackage{amsmath,amssymb,xcolor,tikz}
+\usepackage[left=22mm,right=22mm,top=19mm,bottom=19mm]{geometry}
+\usepackage{booktabs,tabularx,array,enumitem}
+\usetikzlibrary{arrows.meta,positioning}
+\definecolor{ink}{HTML}{203B53}
+\definecolor{muted}{HTML}{526779}
+\definecolor{pale}{HTML}{F2F5F7}
+\tikzset{taskbox/.style={draw=ink!25,fill=pale,rounded corners=2pt,align=center,minimum height=8.5mm,inner sep=2pt,font=\fontsize{9pt}{11pt}\selectfont},flow/.style={-{Latex[length=1.6mm]},draw=muted,line width=.6pt}}
+\newcommand{\question}[2]{\par\vspace{5pt}{\fontsize{10.5pt}{13pt}\selectfont\bfseries\color{ink}（#1）#2}\par\vspace{1pt}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\title{MLA1}\author{ymliu}\date{October 2026}
+\begin{document}
+% 紧凑标题，给题目正文留出空间。
+\begin{center}
+{\Large\bfseries MLA1}\par\vspace{3pt}
+{\small ymliu\quad October 2026}
+\end{center}
+\vspace{-5pt}
+\begin{enumerate}
+\item \textbf{代码作业：一阶逻辑与 Z3。}
+\begingroup
+\fontsize{10.5pt}{12.8pt}\selectfont
+\setlength{\parindent}{0pt}\setlength{\parskip}{3pt}
+\setlist[itemize]{leftmargin=1.4em,itemsep=2pt,topsep=2pt,parsep=0pt}
+\setlist[enumerate]{leftmargin=1.8em,itemsep=3pt,topsep=2pt,parsep=0pt}
+本代码作业可独立完成，也可两人合作，最多两人一组。完成公式字符串转换、自然语言推理实验与错误分析。接口和运行示例已提供；详细说明见 \texttt{q1/README.md} 和 \texttt{q2/README.md}。
+
+\question{1}{一阶逻辑公式解析与 Z3Py 字符串转换}
+编写解析器，将符合标准输入文法的一阶逻辑公式字符串，转换为 Z3Py 风格的字符串。基础题在\texttt{q1/fol\_standard.py}实现\texttt{parse(formula: str) -> str}。
+
+\textbf{本问基础部分只做字符串转换，无需安装或调用 Z3，无需符号表，也不构造 Z3 对象。}项包括变量、常量及可嵌套的函数项；函数和谓词至少有一个参数，公式支持谓词、等号、否定、二元联结词和量词。标准输入保证合法，按文法完整保留括号，每个量词绑定一个变量，所有变量均有绑定，无需处理运算符优先级。
+
+例如，输入 $ (\forall x.\,(P(x)\to Q(x))) $，返回字符串：\par
+{\ttfamily\small ForAll([x], Implies(P(x), Q(x)))}\par
+转换须保留名称、子式顺序和递归结构，不合并量词或化简公式。评分时去除实际输出与标准输出中的全部空白，再进行字符串完全匹配。
+
+\par\vspace{2pt}
+{\centering
+\begin{tikzpicture}[node distance=4mm]
+\node[taskbox,text width=31mm] (a) {完整括号的\\公式字符串};
+\node[taskbox,text width=31mm,right=of a] (b) {解析项与公式\\识别递归结构};
+\node[taskbox,text width=31mm,right=of b] (c) {生成 Z3Py\\风格字符串};
+\node[taskbox,text width=31mm,right=of c] (d) {运行公开示例\\保存结果};
+\draw[flow] (a)--(b);\draw[flow] (b)--(c);\draw[flow] (c)--(d);
+\end{tikzpicture}\par}
+\vspace{1pt}
+
+本问包含标准输入转换与可选挑战题。挑战题包括非标准合法输入、非法输入识别及引入 Z3 求解器，可用于补回基础部分失分，总分不超过本问满分。详细文法、名称规则、挑战题接口、评分规则及10个公开示例见 \texttt{q1/README.md}。非法输入挑战题须报告错误代码和原始位置；四个固定模板均须保留，挑战题仍为可选；Z3挑战题在\texttt{fol\_z3.py}提供\texttt{prove(...)}接口，具体文件与默认返回值见README。
+
+\question{2}{用大模型形式化 FOLIO 数据，并用 Z3 判断蕴含}
+使用提供的50条 FOLIO 数据，自行设计提示词，让大模型将自然语言前提与结论翻译为一阶逻辑公式。\texttt{unicode-logic-kit} 将公式字符串转换为 Z3 表达式；Z3 判断前提是否蕴含结论或其否定，得到预测标签，再与标准答案比较并统计准确率。本问不使用第一问的解析器。
+\par\vspace{2pt}
+{\centering
+\begin{tikzpicture}[node distance=3mm]
+\node[taskbox,text width=24mm] (a) {FOLIO\\50条数据};
+\node[taskbox,text width=24mm,right=of a] (b) {大模型\\生成公式};
+\node[taskbox,text width=24mm,right=of b] (c) {工具包转换\\Z3表达式};
+\node[taskbox,text width=24mm,right=of c] (d) {Z3判断\\蕴含关系};
+\node[taskbox,text width=24mm,right=of d] (e) {比较答案\\统计准确率};
+\draw[flow] (a)--(b);\draw[flow] (b)--(c);\draw[flow] (c)--(d);\draw[flow] (d)--(e);
+\end{tikzpicture}\par}
+\vspace{1pt}
+全部50条均须完成形式化与推理，并保存结果；形式化过程记录只需提交编号1—10的完整交互过程。记录方式、字段含义与求解规则见 \texttt{q2/README.md}。
+
+\question{3}{分析错误案例}
+从第二问中选约3个预测错误或处理失败的案例，解释错误原因，给出修正方法，并重新运行验证。错误不足3个时分析全部；无错误时说明情况。将分析写入 \texttt{report.pdf}，具体要求见下一页。
+
+\newpage
+\fontsize{10pt}{11.8pt}\selectfont
+{\fontsize{12pt}{14pt}\selectfont\bfseries\color{ink} 提交要求}\par\vspace{3pt}
+本代码作业最多两人合作完成。提交压缩包命名为“学号\_姓名.zip”；合作完成时，在报告中列明全部成员与分工。可自行组织代码，须保留规定接口、运行入口与第二问结果字段，并说明实现细节。
+
+\textbf{一、代码与数据}\par
+\begingroup
+\fontsize{9.5pt}{12pt}\selectfont
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{@{}p{.35\linewidth}Y@{}}
+\toprule
+\textbf{文件或目录} & \textbf{提交内容}\\
+\midrule
+\texttt{q1/}中的四个模板及新增模块 & 保留\texttt{fol\_standard.py}、\texttt{fol\_nonstandard.py}、\texttt{fol\_invalid.py}、\texttt{fol\_z3.py}；遵守固定接口，未完成挑战题保留默认返回值。\\
+\texttt{q1/test\_public.py}与测试结果 & 保留10个公开示例测试，附生成的\texttt{test\_results.json}和\texttt{test\_results.txt}；挑战题另附自测记录。\\
+\texttt{q2/pipeline.py}及新增模块 & 工具包转换、Z3蕴含判断、批量处理和准确率统计代码；API方式另附调用脚本。\\
+\texttt{q2/formalizations/} & 编号1—10的实际输入与完整可见回答，包括追问、重试和采用版本，按样本id标记。可用TXT、PDF、HTML、JSON或按顺序排列的清晰截图。\\
+\texttt{q2/results.json} & 全部50条原始数据、一阶逻辑公式、Z3检查状态、预测标签、标准答案、是否正确及过程文件路径；编号11—50的过程路径可留空。\\
+\bottomrule
+\end{tabularx}
+\endgroup\par
+
+\textbf{二、实验报告：\texttt{report.pdf}}\par
+报告按三个小问组织，提交完成并导出为PDF的报告。
+\begin{enumerate}[label=\textbf{（\arabic*）}]
+\item \textbf{公式解析与字符串转换}
+\begin{itemize}
+\item 实现思路：如何递归识别项和公式，将谓词、函数项、等号、联结词和量词转换为指定字符串，并保留名称、顺序和嵌套结构。说明主要模块与调用关系。
+\item 测试结果：按编号列出10个公开示例的PASS/FAIL；如失败，说明原因。
+\item 挑战题（若完成）：注明完成项目、运行入口、输入输出格式和自测结果。说明优先级与量词作用域处理、非法输入错误代码和位置报告，或Z3符号声明、求解状态及反例模型等对应实现。
+\end{itemize}
+\item \textbf{FOLIO形式化与蕴含判断}
+\begin{itemize}
+\item 实验设置：模型名称、可见版本、使用日期、网页/API方式、相关生成设置及Z3超时设置；不可见或未设置的项目注明情况。
+\item 提示词与处理：给出实际使用的完整提示词模板；说明如何整理公式、是否人工修改，以及前10个样本过程记录的保存位置。
+\item 实验结果：给出50条中的正确条数、处理失败条数和准确率，简述主要问题；数值须与原始结果一致。
+\end{itemize}
+\item \textbf{错误案例分析}\par
+每个案例给出样本id、原始前提与结论、生成公式、Z3检查结果、预测与标准答案；解释具体错误及发生环节，列出修正公式或代码与重新运行结果。不足3个时按题目要求处理。
+\end{enumerate}
+报告不必粘贴全部源代码或50条完整记录；这些内容保存在对应文件中。
+
+\textbf{三、运行方法}\par
+从材料根目录分别执行，说明见根目录\texttt{README.md}：
+\begin{quote}\ttfamily\small
+python q1/test\_public.py\\
+python q2/pipeline.py
+\end{quote}
+第一条命令运行10个公开示例并保存结果；第二条读取已保存的公式，完成推理与评测并更新\texttt{q2/results.json}，不重新调用大模型。第一问基础部分无需Z3；第二问及Z3挑战题需安装相应依赖。过程记录只需实际输入和返回内容，不要求界面或API未提供的内部过程。
+\endgroup
+\end{enumerate}
+\end{document}

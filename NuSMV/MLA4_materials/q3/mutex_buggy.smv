@@ -1,0 +1,31 @@
+-- 第（3）问 (a)：含并发缺陷的双进程互斥模型（请保持 bug_prc 逻辑不变，补全安全性与活性规约）
+MODULE main
+VAR
+  pr1 : process bug_prc(pr2.flag);
+  pr2 : process bug_prc(pr1.flag);
+
+-- 请在此处补全互斥安全性与活性规约
+-- 安全性检查所有可达状态。两条活性分别检查两个进程的请求。
+INVARSPEC !(pr1.st = c & pr2.st = c)
+LTLSPEC G (pr1.st = t -> F (pr1.st = c))
+LTLSPEC G (pr2.st = t -> F (pr2.st = c))
+
+MODULE bug_prc(other_flag)
+VAR
+  st   : {n, t, c};
+  flag : boolean;
+ASSIGN
+  init(st)   := n;
+  init(flag) := FALSE;
+  next(st) := case
+    st = n & !other_flag : {n, t};
+    st = t               : c;
+    st = c               : {c, n};
+    TRUE                 : st;
+  esac;
+  next(flag) := case
+    st = t | next(st) = c : TRUE;
+    TRUE                  : FALSE;
+  esac;
+FAIRNESS running
+FAIRNESS !(st = c)

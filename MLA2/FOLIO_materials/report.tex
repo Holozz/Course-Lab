@@ -1,0 +1,194 @@
+% 使用 XeLaTeX 编译。按需修改下面的截图文件名。
+\documentclass[UTF8,11pt,a4paper]{ctexart}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,fvextra}
+\DefineVerbatimEnvironment{Record}{Verbatim}{fontsize=\small,breaklines=true,breakanywhere=true}
+\newcommand{\ReportAuthor}{韩宇 24319050}
+\newcommand{\ReportModel}{GPT-6.2 Sol}
+\newcommand{\DialogueImage}{q2-dialogue.png}
+\newcommand{\AccuracyImage}{q2-accuracy.png}
+\newcommand{\evidence}[2]{%
+  \par\medskip\noindent
+  \IfFileExists{#1}{%
+    \begin{minipage}{\linewidth}\centering
+    \includegraphics[width=\linewidth,height=.65\textheight,keepaspectratio]{#1}\par
+    \small #2
+    \end{minipage}%
+  }{\fbox{\parbox[c][36mm][c]{.94\linewidth}{\centering
+    \textbf{#2}\par 待插入截图：\texttt{\expandafter\detokenize\expandafter{#1}}}}}%
+  \par\medskip
+}
+\title{数理逻辑实验报告\\一阶逻辑解析与 Z3}
+\author{\ReportAuthor}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{Q1：一阶逻辑公式解析与转换}
+
+\subsection{基础题}
+\verb|q1/fol_standard.py| 的 \verb|parse(formula)| 先移除空白，再识别包围整个子式的括号，用括号深度找到当前层的联结词。项与公式分开递归：变量、常量保留原名，函数参数只在当前层的逗号处切分；谓词应用保留名字和参数顺序，等号两侧按项读取。否定、二元联结词和量词先转换直接子式，再套用对应格式。对象等号和双条件都输出带括号的 \verb|==|，不合并量词，也不创建 Z3 对象。
+
+\subsection{公开测试}
+从材料根目录运行 \verb|python q1/test_public.py|。测试去除实际和预期输出中的空白再比对。本地复核结果如下。
+
+\begin{center}
+\begin{tabular}{@{}l*{10}{c}@{}}
+\toprule
+编号 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 \\
+\midrule
+结果 & PASS & PASS & PASS & PASS & PASS & PASS & PASS & PASS & PASS & PASS \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{挑战题}
+\paragraph{7.1 非标准合法输入}
+\verb|q1/fol_nonstandard.py| 的 \verb|parse(formula)| 接受省略括号或量词点号的合法输入，返回指定字符串。词法分析保留原始字符下标。公式解析先读否定、量词和原子式，再按优先级组合二元联结词。蕴涵右结合，合取、析取和双条件左结合；量词只读紧随其后的前缀结构，括号可以扩大作用域。解析后按语法树输出。
+
+\paragraph{7.2 非法输入}
+\verb|q1/fol_invalid.py| 复用解析器。合法时返回转换字符串，非法时抛出 \verb|ParseError|（\verb|ValueError| 子类）。异常的 \verb|position| 从零开始，保留原始空白的位置，输入末尾用字符串长度；\verb|code| 区分缺项、缺公式、缺变量、缺右括号、多余记号、非法字符。例如 \verb|P()| 在位置 2 报 \verb|MISSING_TERM|。
+
+\paragraph{7.3 Z3 求解}
+\verb|q1/fol_z3.py| 的 \verb|parse| 输出 Z3 布尔表达式；\verb|prove(premises, conclusion, timeout_ms)| 返回 \verb|ProofResult|。一次证明共享论域和符号表，按使用位置与参数个数区分函数和谓词。每层量词创建新绑定，内层同名变量只在自身作用域遮蔽外层。检查前提和结论的否定；\verb|unsat| 表示蕴含成立，\verb|sat| 附反模型，\verb|unknown| 附原因。
+
+\paragraph{挑战题自测}
+从材料根目录运行 \verb|python q1/test_challenges.py|。
+独立记录见\verb|q1/challenge_test_results.txt|，
+按编号保存每项用例的输入、预期、实际结果及 PASS/FAIL。
+其中 7.1 对应 \verb|fol_nonstandard.py|，7.2 对应 \verb|fol_invalid.py|，
+7.3 对应 \verb|fol_z3.py|；“兼容”组复用基础题的 10 个公开输入。
+在材料根目录用 Python 导入相应模块调用上述接口。三个解析入口均检查了 10 个公开标准示例；另测 7.1 的 12 个省略写法、7.2 的 14 个非法输入（覆盖六类错误码和位置）、7.3 的 7 个推理用例（覆盖有反模型、函数项等号和同名变量遮蔽），均通过。
+
+可从材料根目录用下面的最小示例复查各入口。第二条预期抛出带位置的异常。
+\begin{Record}
+python -c "from q1.fol_nonstandard import parse; print(parse('∀x P(x) → Q(a)'))"
+python -c "from q1.fol_invalid import parse; parse('P()')"
+python -c "from q1.fol_z3 import prove; print(prove(['P(a)'], 'Q(a)'))"
+\end{Record}
+
+\section{Q2：FOLIO 形式化与蕴含判断}
+
+\subsection{实验设置与过程}
+使用作业给出的 50 条 FOLIO 样本。通过 Codex 桌面端对话完成形式化，属于界面交互，不是脚本发起的 API 请求。模型：\ReportModel。未显示的生成设置不作推测。Z3 每次检查限时 5000 ms。
+
+提示词这里设计为只要求翻译，不向模型提供标准标签。助手按编号将采用的公式写入 \verb|q2/results.json|。基线采用该批输出，不用评分结果改写公式。前 10 条的原文、实际提示词及对应输出放在 \verb|q2/formalizations/| 下的 \verb|001.txt| 至 \verb|010.txt|，由于Codex桌面端对话具有读取文件的能力，这些是同一次对话的一次性生成的样本记录，不是十次独立请求。
+
+\subsection{实际使用的完整提示词}
+\begin{Record}
+你负责将每条 FOLIO 样本中的自然语言的前提和结论翻译成 Unicode 一阶逻辑，注意要符合规范，可以参考示例。只翻译，不预测蕴含标签，不为了让结论成立而改变前提。
+
+    1. 按原顺序逐条翻译前提，每条前提对应一个公式；结论单独翻译。只需要翻译出前提和结论。
+    2. 同一样本中，同一个概念用同一个谓词名；保持参数个数和顺序一致。
+    3. 使用类似 `∀x (Student(x) → Read(x))`、`Student('alice')` 的写法。用括号明确量词、否定和联结词的作用域；量化变量不加引号，命名对象常量用单引号。
+    4. 不添加原文没有的事实；不要假设不同名字一定指不同对象，也不要把论域限制为文中出现的人或物。
+    5. 特别注意否定的是单个谓词、整个合取，还是整个量化公式。
+    6. 只返回一个 JSON 对象，不加 Markdown 代码围栏或其他格式。字段为 `id`、`premises_fol`（字符串数组）、`conclusion_fol`（字符串）。
+
+样本编号：{id}\
+前提：{premises}\
+结论：{conclusion}
+\end{Record}
+
+\evidence{\DialogueImage}{证据一：形式化对话截图}
+
+\subsection{求解方法与结果}
+第二问不复用第一问的解析器。同一条样本的公式共用一个 \verb|Z3Env|，由 \verb|unicode_logic_kit| 转为表达式。先检查前提合取 \(KB\)，若可满足，再分别检查 \(KB\land\neg Q\) 与 \(KB\land Q\)。
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+\(KB\land\neg Q\) & \(KB\land Q\) & 预测 \\
+\midrule
+unsat & sat & True \\
+sat & unsat & False \\
+sat & sat & Uncertain \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+前提矛盾、求解未判定、转换异常分别记为 \verb|Inconsistent|、\verb|Unknown|、\verb|Error|，不算 \verb|Uncertain|。从材料根目录运行 \verb|python q2/pipeline.py|，先求解再按编号对照标准标签，以全部 50 条为分母。本次基线为 \textbf{39 条正确、11 条预测不符、0 条处理失败，准确率 78\%}。
+
+\evidence{\AccuracyImage}{证据二：Q2 运行输出与准确率截图}
+
+\section{Q3：错例分析与复查}
+预测与标准标签不一致的编号为 \textbf{6、19、20、21、28、29、37、39、42、47、48}。以下选三个案例，在内存里改变一个条件后复查，不覆盖基线。状态依次对应 \(KB\)、\(KB\land\neg Q\)、\(KB\land Q\)。
+
+\subsection{案例 19：Rock 的类别没有明说}
+\begin{Record}
+原文前提：
+    1. All rabbits are cute.
+    2. Some turtles exist.
+    3. An animal is either a rabbit or a squirrel.
+    4. If something is skittish, then it is not still.
+    5. All squirrels are skittish.
+    6. Rock is still.
+原文结论：Rock is a turtle or cute.
+
+初次形式化：
+    1. ∀x (Rabbit(x) → Cute(x))
+    2. ∃x (Turtle(x))
+    3. ∀x (Animal(x) → (Rabbit(x) ∨ Squirrel(x)))
+    4. ∀x (Skittish(x) → ¬Still(x))
+    5. ∀x (Squirrel(x) → Skittish(x))
+    6. Still('rock')
+结论公式：(Turtle('rock') ∨ Cute('rock'))
+初始预测：Uncertain；标准标签：True
+\end{Record}
+
+\textbf{分析 } 静止可以排除 Rock 是松鼠，但只有已知 Rock 是动物，才能用兔子或松鼠的分类规则推出 Rock 是兔子。存在某只乌龟也不说明它就是 Rock。
+
+\textbf{复查 } 仅在对照实验中加入 \verb|Animal('rock')|，状态从 \verb|(sat, sat, sat)| 变为 \verb|(sat, unsat, sat)|，预测从 \verb|Uncertain| 变为 \verb|True|，与标准标签一致。这是补足背景的实验，不是把新增事实当作原文翻译。
+
+\subsection{案例 42：包容或与排他或}
+\begin{Record}
+原文前提：
+    1. All of Zaha Hadid's design styles are timeless.
+    2. No mass product design is timeless.
+    3. Either Zaha Hadid's design style or Kelly Wearstler's design style.
+    4. All of Kelly Wearstler's design styles are evocative.
+    5. All of Kelly Wearstler's design styles are dreamy.
+    6. If a design by Max is timeless, then a design by Max is a mass product design and evocative.
+原文结论：A design by Max is either evocative or dreamy.
+
+初次形式化：
+    1. ∀x (ZahaHadidDesignStyle(x) → Timeless(x))
+    2. ∀x (MassProductDesign(x) → ¬Timeless(x))
+    3. ∃x (DesignByMax(x) ∧ (ZahaHadidDesignStyle(x) ∨ KellyWearstlerDesignStyle(x)))
+    4. ∀x (KellyWearstlerDesignStyle(x) → Evocative(x))
+    5. ∀x (KellyWearstlerDesignStyle(x) → Dreamy(x))
+    6. ∀x ((DesignByMax(x) ∧ Timeless(x)) → (MassProductDesign(x) ∧ Evocative(x)))
+结论公式：∃x (DesignByMax(x) ∧ (Evocative(x) ∨ Dreamy(x)))
+初始预测：True；标准标签：False
+\end{Record}
+
+\textbf{分析 } 初始翻译使用包容或，因此同一件设计同时满足 evocative 和 dreamy 时也能作存在见证。另一个读法是恰好一个性质成立。
+
+\textbf{复查 } 仅将结论中 \(E\lor D\) 改为 \((E\lor D)\land\neg(E\land D)\)，保留原前提和存在量词。状态从 \verb|(sat, unsat, sat)| 变为 \verb|(sat, sat, sat)|，预测从 \verb|True| 变为 \verb|Uncertain|，仍未达到标准 \verb|False|。原前提没有把 Max 的设计限定为第三条选出的那个见证；即使该见证兼有两种性质，也不能排除另一个设计只满足其中之一。
+
+\subsection{案例 47：想长假不等于已知是学生}
+\begin{Record}
+原文前提：
+    1. [BG] There are four seasons in a year: Spring, Summer, Fall, and Winter.
+    2. All students who want to have a long vacation love summer the most.
+    3. Emma's favorite season is summer.
+    4. Mia's favorite season is not the same as Emma's.
+    5. James wants to have a long vacation.
+原文结论：James's favorite season is summer.
+
+初次形式化：
+    1. (∀x (Season(x) ↔ (((x = 'spring') ∨ (x = 'summer')) ∨ ((x = 'fall') ∨ (x = 'winter')))) ∧ ((('spring' ≠ 'summer') ∧ ('spring' ≠ 'fall')) ∧ ((('spring' ≠ 'winter') ∧ ('summer' ≠ 'fall')) ∧ (('summer' ≠ 'winter') ∧ ('fall' ≠ 'winter')))))
+    2. ∀x ((Student(x) ∧ WantsLongVacation(x)) → (favoriteSeason(x) = 'summer'))
+    3. (favoriteSeason('emma') = 'summer')
+    4. (favoriteSeason('mia') ≠ favoriteSeason('emma'))
+    5. WantsLongVacation('james')
+结论公式：(favoriteSeason('james') = 'summer')
+初始预测：Uncertain；标准标签：True
+\end{Record}
+
+\textbf{分析 } 规则只适用于同时是学生且想要长假的对象。原文只断言 James 想要长假，所以不能直接应用该规则。
+
+\textbf{复查 } 仅在对照实验中加入 \verb|Student('james')|，状态从 \verb|(sat, sat, sat)| 变为 \verb|(sat, unsat, sat)|，预测从 \verb|Uncertain| 变为 \verb|True|，与标准标签一致。这说明该假设足以解释差异，但不能确定标注者的实际意图。
+
+\end{document}

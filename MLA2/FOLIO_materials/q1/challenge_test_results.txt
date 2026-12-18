@@ -1,0 +1,188 @@
+Q1 挑战题自测（本地用例，不是教师隐藏评测）
+复跑：python q1/test_challenges.py
+7.1 → fol_nonstandard.py 的 parse
+7.2 → fol_invalid.py 的 parse
+7.3 → fol_z3.py 的 prove
+兼容 → 三个挑战解析入口对 10 个基础题公开输入的检查
+
+7.1-01: PASS
+  输入：["¬P(a) ∨ Q(a) ∧ R(a,b)"]
+  预期："Or(Not(P(a)), And(Q(a), R(a, b)))"
+  实际："Or(Not(P(a)), And(Q(a), R(a, b)))"
+7.1-02: PASS
+  输入：["P(a) → Q(a) → R(a,b)"]
+  预期："Implies(P(a), Implies(Q(a), R(a, b)))"
+  实际："Implies(P(a), Implies(Q(a), R(a, b)))"
+7.1-03: PASS
+  输入：["∀x. ∃y. R(x,y)"]
+  预期："ForAll([x], Exists([y], R(x, y)))"
+  实际："ForAll([x], Exists([y], R(x, y)))"
+7.1-04: PASS
+  输入：["∀x. (P(x) → Q(x))"]
+  预期："ForAll([x], Implies(P(x), Q(x)))"
+  实际："ForAll([x], Implies(P(x), Q(x)))"
+7.1-05: PASS
+  输入：["∀x P(x)"]
+  预期："ForAll([x], P(x))"
+  实际："ForAll([x], P(x))"
+7.1-06: PASS
+  输入：["∀x(P(x) → Q(x))"]
+  预期："ForAll([x], Implies(P(x), Q(x)))"
+  实际："ForAll([x], Implies(P(x), Q(x)))"
+7.1-07: PASS
+  输入：["∀x∃y R(x,y)"]
+  预期："ForAll([x], Exists([y], R(x, y)))"
+  实际："ForAll([x], Exists([y], R(x, y)))"
+7.1-08: PASS
+  输入：["¬f(a) = b"]
+  预期："Not((f(a) == b))"
+  实际："Not((f(a) == b))"
+7.1-09: PASS
+  输入：["∀x. P(x) → Q(a)"]
+  预期："Implies(ForAll([x], P(x)), Q(a))"
+  实际："Implies(ForAll([x], P(x)), Q(a))"
+7.1-10: PASS
+  输入：["P(a) ↔ Q(a) ↔ R(a,b)"]
+  预期："((P(a) == Q(a)) == R(a, b))"
+  实际："((P(a) == Q(a)) == R(a, b))"
+7.1-11: PASS
+  输入：["(((P(a)))) ∨ Q(a) ∨ R(a,b)"]
+  预期："Or(Or(P(a), Q(a)), R(a, b))"
+  实际："Or(Or(P(a), Q(a)), R(a, b))"
+7.1-12: PASS
+  输入：["P(a) ∧ Q(a) ∧ R(a,b)"]
+  预期："And(And(P(a), Q(a)), R(a, b))"
+  实际："And(And(P(a), Q(a)), R(a, b))"
+7.1 小结：12/12 通过
+
+7.2-01: PASS
+  输入：["P()"]
+  预期：{"code": "MISSING_TERM", "position": 2}
+  实际：{"code": "MISSING_TERM", "position": 2}
+7.2-02: PASS
+  输入：["P(a) ∨ f"]
+  预期：{"code": "MISSING_FORMULA", "position": 7}
+  实际：{"code": "MISSING_FORMULA", "position": 7}
+7.2-03: PASS
+  输入：["P(a) ∧"]
+  预期：{"code": "MISSING_FORMULA", "position": 6}
+  实际：{"code": "MISSING_FORMULA", "position": 6}
+7.2-04: PASS
+  输入：["R(a,,b)"]
+  预期：{"code": "MISSING_TERM", "position": 4}
+  实际：{"code": "MISSING_TERM", "position": 4}
+7.2-05: PASS
+  输入：["∀. P(a)"]
+  预期：{"code": "MISSING_VARIABLE", "position": 1}
+  实际：{"code": "MISSING_VARIABLE", "position": 1}
+7.2-06: PASS
+  输入：["∀x"]
+  预期：{"code": "MISSING_FORMULA", "position": 2}
+  实际：{"code": "MISSING_FORMULA", "position": 2}
+7.2-07: PASS
+  输入：["(P(a) ∨ Q(a)"]
+  预期：{"code": "MISSING_RPAREN", "position": 12}
+  实际：{"code": "MISSING_RPAREN", "position": 12}
+7.2-08: PASS
+  输入：["  a =  "]
+  预期：{"code": "MISSING_TERM", "position": 7}
+  实际：{"code": "MISSING_TERM", "position": 7}
+7.2-09: PASS
+  输入：["P(a))"]
+  预期：{"code": "UNEXPECTED_TOKEN", "position": 4}
+  实际：{"code": "UNEXPECTED_TOKEN", "position": 4}
+7.2-10: PASS
+  输入：["P(a) Q(a)"]
+  预期：{"code": "UNEXPECTED_TOKEN", "position": 5}
+  实际：{"code": "UNEXPECTED_TOKEN", "position": 5}
+7.2-11: PASS
+  输入：["a = b = c"]
+  预期：{"code": "UNEXPECTED_TOKEN", "position": 6}
+  实际：{"code": "UNEXPECTED_TOKEN", "position": 6}
+7.2-12: PASS
+  输入：["P（a）"]
+  预期：{"code": "INVALID_CHARACTER", "position": 1}
+  实际：{"code": "INVALID_CHARACTER", "position": 1}
+7.2-13: PASS
+  输入：["  ∃  . P(a)"]
+  预期：{"code": "MISSING_VARIABLE", "position": 5}
+  实际：{"code": "MISSING_VARIABLE", "position": 5}
+7.2-14: PASS
+  输入：["  "]
+  预期：{"code": "MISSING_FORMULA", "position": 2}
+  实际：{"code": "MISSING_FORMULA", "position": 2}
+7.2 小结：14/14 通过
+
+7.3-01: PASS
+  输入：[["(∀x. P(x))", "(∀x. (P(x) → Q(x)))"], "(∀x. Q(x))"]
+  预期：{"status": "unsat", "has_countermodel": false, "reason": null}
+  实际：{"status": "unsat", "has_countermodel": false, "reason": null}
+7.3-02: PASS
+  输入：[["P(a)"], "Q(a)"]
+  预期：{"status": "sat", "has_countermodel": true, "reason": null}
+  实际：{"status": "sat", "has_countermodel": true, "reason": null}
+7.3-03: PASS
+  输入：[["(f(a) = b)", "P(f(a))"], "P(b)"]
+  预期：{"status": "unsat", "has_countermodel": false, "reason": null}
+  实际：{"status": "unsat", "has_countermodel": false, "reason": null}
+7.3-04: PASS
+  输入：[["(∀x. (P(x) ∨ (∃x. Q(x))))"], "(∀x. (P(x) ∨ (∃y. Q(y))))"]
+  预期：{"status": "unsat", "has_countermodel": false, "reason": null}
+  实际：{"status": "unsat", "has_countermodel": false, "reason": null}
+7.3-05: PASS
+  输入：[["(∀x. (P(x) ∧ (∃x. Q(x))))"], "(∀x. Q(x))"]
+  预期：{"status": "sat", "has_countermodel": true, "reason": null}
+  实际：{"status": "sat", "has_countermodel": true, "reason": null}
+7.3-06: PASS
+  输入：[["(R(a,b) ↔ R(b,a))", "R(a,b)"], "R(b,a)"]
+  预期：{"status": "unsat", "has_countermodel": false, "reason": null}
+  实际：{"status": "unsat", "has_countermodel": false, "reason": null}
+7.3-07: PASS
+  输入：[["(∀x. (P(x) ↔ Q(x)))", "(¬Q(a))"], "(¬P(a))"]
+  预期：{"status": "unsat", "has_countermodel": false, "reason": null}
+  实际：{"status": "unsat", "has_countermodel": false, "reason": null}
+7.3 小结：7/7 通过
+
+兼容-01: PASS
+  输入：["P(a)"]
+  预期：{"7.1": "P(a)", "7.2": "P(a)", "7.3_is_bool": true}
+  实际：{"7.1": "P(a)", "7.2": "P(a)", "7.3_is_bool": true}
+兼容-02: PASS
+  输入：["((P(a) ∧ (¬Q(b))) ∨ R(a,b))"]
+  预期：{"7.1": "Or(And(P(a), Not(Q(b))), R(a, b))", "7.2": "Or(And(P(a), Not(Q(b))), R(a, b))", "7.3_is_bool": true}
+  实际：{"7.1": "Or(And(P(a), Not(Q(b))), R(a, b))", "7.2": "Or(And(P(a), Not(Q(b))), R(a, b))", "7.3_is_bool": true}
+兼容-03: PASS
+  输入：["(∀x. (P(x) → Q(x)))"]
+  预期：{"7.1": "ForAll([x], Implies(P(x), Q(x)))", "7.2": "ForAll([x], Implies(P(x), Q(x)))", "7.3_is_bool": true}
+  实际：{"7.1": "ForAll([x], Implies(P(x), Q(x)))", "7.2": "ForAll([x], Implies(P(x), Q(x)))", "7.3_is_bool": true}
+兼容-04: PASS
+  输入：["(∃x. (P(x) ∧ R(x,a)))"]
+  预期：{"7.1": "Exists([x], And(P(x), R(x, a)))", "7.2": "Exists([x], And(P(x), R(x, a)))", "7.3_is_bool": true}
+  实际：{"7.1": "Exists([x], And(P(x), R(x, a)))", "7.2": "Exists([x], And(P(x), R(x, a)))", "7.3_is_bool": true}
+兼容-05: PASS
+  输入：["(∀x. (∃y. R(x,y)))"]
+  预期：{"7.1": "ForAll([x], Exists([y], R(x, y)))", "7.2": "ForAll([x], Exists([y], R(x, y)))", "7.3_is_bool": true}
+  实际：{"7.1": "ForAll([x], Exists([y], R(x, y)))", "7.2": "ForAll([x], Exists([y], R(x, y)))", "7.3_is_bool": true}
+兼容-06: PASS
+  输入：["(∃y. (∀x. R(x,y)))"]
+  预期：{"7.1": "Exists([y], ForAll([x], R(x, y)))", "7.2": "Exists([y], ForAll([x], R(x, y)))", "7.3_is_bool": true}
+  实际：{"7.1": "Exists([y], ForAll([x], R(x, y)))", "7.2": "Exists([y], ForAll([x], R(x, y)))", "7.3_is_bool": true}
+兼容-07: PASS
+  输入：["(∀x. (∀y. (∀z. ((R(x,y) ∧ R(y,z)) → R(x,z)))))"]
+  预期：{"7.1": "ForAll([x], ForAll([y], ForAll([z], Implies(And(R(x, y), R(y, z)), R(x, z)))))", "7.2": "ForAll([x], ForAll([y], ForAll([z], Implies(And(R(x, y), R(y, z)), R(x, z)))))", "7.3_is_bool": true}
+  实际：{"7.1": "ForAll([x], ForAll([y], ForAll([z], Implies(And(R(x, y), R(y, z)), R(x, z)))))", "7.2": "ForAll([x], ForAll([y], ForAll([z], Implies(And(R(x, y), R(y, z)), R(x, z)))))", "7.3_is_bool": true}
+兼容-08: PASS
+  输入：["(∃x. (P(x) ∧ (∀y. (P(y) → (y = x)))))"]
+  预期：{"7.1": "Exists([x], And(P(x), ForAll([y], Implies(P(y), (y == x)))))", "7.2": "Exists([x], And(P(x), ForAll([y], Implies(P(y), (y == x)))))", "7.3_is_bool": true}
+  实际：{"7.1": "Exists([x], And(P(x), ForAll([y], Implies(P(y), (y == x)))))", "7.2": "Exists([x], And(P(x), ForAll([y], Implies(P(y), (y == x)))))", "7.3_is_bool": true}
+兼容-09: PASS
+  输入：["(∀x. ((f(g(x,a)) = b) → R(x,f(x))))"]
+  预期：{"7.1": "ForAll([x], Implies((f(g(x, a)) == b), R(x, f(x))))", "7.2": "ForAll([x], Implies((f(g(x, a)) == b), R(x, f(x))))", "7.3_is_bool": true}
+  实际：{"7.1": "ForAll([x], Implies((f(g(x, a)) == b), R(x, f(x))))", "7.2": "ForAll([x], Implies((f(g(x, a)) == b), R(x, f(x))))", "7.3_is_bool": true}
+兼容-10: PASS
+  输入：["(∀x. (P(x) ↔ (∃y. (Q(y) ∧ S(x,y,g(x,y))))))"]
+  预期：{"7.1": "ForAll([x], (P(x) == Exists([y], And(Q(y), S(x, y, g(x, y))))))", "7.2": "ForAll([x], (P(x) == Exists([y], And(Q(y), S(x, y, g(x, y))))))", "7.3_is_bool": true}
+  实际：{"7.1": "ForAll([x], (P(x) == Exists([y], And(Q(y), S(x, y, g(x, y))))))", "7.2": "ForAll([x], (P(x) == Exists([y], And(Q(y), S(x, y, g(x, y))))))", "7.3_is_bool": true}
+兼容 小结：10/10 通过
+
+全部自测通过。

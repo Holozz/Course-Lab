@@ -1,0 +1,82 @@
+[
+  {
+    "id": 1,
+    "formula": "P(a)",
+    "expected": "P(a)",
+    "actual": "P(a)",
+    "result": "PASS",
+    "error": ""
+  },
+  {
+    "id": 2,
+    "formula": "((P(a) ∧ (¬Q(b))) ∨ R(a,b))",
+    "expected": "Or(And(P(a), Not(Q(b))), R(a, b))",
+    "actual": "Or(And(P(a), Not(Q(b))), R(a, b))",
+    "result": "PASS",
+    "error": ""
+  },
+  {
+    "id": 3,
+    "formula": "(∀x. (P(x) → Q(x)))",
+    "expected": "ForAll([x], Implies(P(x), Q(x)))",
+    "actual": "ForAll([x], Implies(P(x), Q(x)))",
+    "result": "PASS",
+    "error": ""
+  },
+  {
+    "id": 4,
+    "formula": "(∃x. (P(x) ∧ R(x,a)))",
+    "expected": "Exists([x], And(P(x), R(x, a)))",
+    "actual": "Exists([x], And(P(x), R(x, a)))",
+    "result": "PASS",
+    "error": ""
+  },
+  {
+    "id": 5,
+    "formula": "(∀x. (∃y. R(x,y)))",
+    "expected": "ForAll([x], Exists([y], R(x, y)))",
+    "actual": "ForAll([x], Exists([y], R(x, y)))",
+    "result": "PASS",
+    "error": ""
+  },
+  {
+    "id": 6,
+    "formula": "(∃y. (∀x. R(x,y)))",
+    "expected": "Exists([y], ForAll([x], R(x, y)))",
+    "actual": "Exists([y], ForAll([x], R(x, y)))",
+    "result": "PASS",
+    "error": ""
+  },
+  {
+    "id": 7,
+    "formula": "(∀x. (∀y. (∀z. ((R(x,y) ∧ R(y,z)) → R(x,z)))))",
+    "expected": "ForAll([x], ForAll([y], ForAll([z], Implies(And(R(x, y), R(y, z)), R(x, z)))))",
+    "actual": "ForAll([x], ForAll([y], ForAll([z], Implies(And(R(x, y), R(y, z)), R(x, z)))))",
+    "result": "PASS",
+    "error": ""
+  },
+  {
+    "id": 8,
+    "formula": "(∃x. (P(x) ∧ (∀y. (P(y) → (y = x)))))",
+    "expected": "Exists([x], And(P(x), ForAll([y], Implies(P(y), (y == x)))))",
+    "actual": "Exists([x], And(P(x), ForAll([y], Implies(P(y), (y == x)))))",
+    "result": "PASS",
+    "error": ""
+  },
+  {
+    "id": 9,
+    "formula": "(∀x. ((f(g(x,a)) = b) → R(x,f(x))))",
+    "expected": "ForAll([x], Implies((f(g(x, a)) == b), R(x, f(x))))",
+    "actual": "ForAll([x], Implies((f(g(x, a)) == b), R(x, f(x))))",
+    "result": "PASS",
+    "error": ""
+  },
+  {
+    "id": 10,
+    "formula": "(∀x. (P(x) ↔ (∃y. (Q(y) ∧ S(x,y,g(x,y))))))",
+    "expected": "ForAll([x], (P(x) == Exists([y], And(Q(y), S(x, y, g(x, y))))))",
+    "actual": "ForAll([x], (P(x) == Exists([y], And(Q(y), S(x, y, g(x, y))))))",
+    "result": "PASS",
+    "error": ""
+  }
+]

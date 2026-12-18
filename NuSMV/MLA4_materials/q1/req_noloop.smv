@@ -1,0 +1,20 @@
+-- 第（1）问 (b)：仅移去 (!request, busy) 上的自环边（提示：可使用讲义约定 4）
+MODULE main
+VAR
+  request : boolean;
+  status  : {ready, busy};
+ASSIGN
+  init(status) := ready;
+  -- 请在此完成修改后的 next(status) 迁移规则，并补全待验证的 LTLSPEC
+  next(status) := case
+    request : busy;
+    -- 排除 (FALSE, busy) 到自身的边，保留到 (FALSE, ready) 的边。
+    status = busy & !next(request) : ready;
+    TRUE : {ready, busy};
+  esac;
+
+LTLSPEC G (request -> F (status = busy))
+LTLSPEC G F (status = ready)
+
+-- 比较公平路径时取消下一行的注释，要求无请求的时刻无限次出现。
+-- FAIRNESS !request
