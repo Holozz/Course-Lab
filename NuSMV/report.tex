@@ -1,0 +1,253 @@
+% 在本文件所在目录运行 xelatex report.tex 两次，以更新图号。
+% result/ 中的三个 PNG 为第 1 题的原始运行截图。
+\documentclass[UTF8,11pt,a4paper,fontset=fandol]{ctexart}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,booktabs,graphicx,fancyvrb}
+\DefineVerbatimEnvironment{Record}{Verbatim}{fontsize=\small}
+\newcommand{\evidence}[4]{%
+  \par\medskip\noindent
+  \begin{minipage}{\linewidth}
+    \centering
+    \includegraphics[width=.85\linewidth,trim={#2},clip]{result/#1}\par
+    \refstepcounter{figure}\label{#3}
+    \small 图~\thefigure\quad #4
+  \end{minipage}\par\medskip
+}
+\setlength{\emergencystretch}{3em}
+\title{数理逻辑实验报告\\NuSMV 模型检测与形式化验证}
+\author{韩宇\quad 24319050}
+\date{}
+
+\begin{document}
+\maketitle
+
+实验在 macOS 上使用 NuSMV 2.7.0。各节命令均从 \verb|MLA4_materials/| 执行，
+使用默认的 BDD 模式检查可达状态和相应执行路径。
+
+\section{状态迁移修改与 LTL 性质检验}
+
+\subsection{建模思路}
+
+用布尔量 \verb|request| 表示当前是否有请求，\verb|status| 取 \verb|ready| 或 \verb|busy|。
+\verb|status| 初始为 \verb|ready|，\verb|request| 的初值和后继值均可自由取值。
+原模型中，当前有请求则下一步必为 \verb|busy|，否则下一步可以是 \verb|ready| 或 \verb|busy|。
+
+删自环模型保留原有的 \verb|request : busy| 首分支，并在默认分支前插入以下规则。
+\begin{Record}
+status = busy & !next(request) : ready;
+\end{Record}
+当前为 \verb|(FALSE, busy)| 且下一步无请求时，新增分支强制下一步为 \verb|ready|。
+因此 \verb|(FALSE, busy)| 无法转移至自身。关闭公平性后，用 CTL 确认四个状态均可达，
+再用 \(AG(s\to EX\,s')\) 逐一检查迁移关系。原来的 12 条边只少了这个自环。
+
+\subsection{关键规约}
+
+\begin{center}
+\begin{tabular}{@{}llp{.28\linewidth}@{}}
+\toprule
+编号 & \texttt{LTLSPEC} 表达式 & 检查对象\\
+\midrule
+P1 & \verb|G (request -> F (status = busy))| & 原模型与删自环模型\\
+P2 & \verb|!(request U (status != busy))| & 原模型\\
+P3 & \verb|G F (status = ready)| & 删自环模型\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{验证结果}
+
+运行 \verb|NuSMV q1/req_base.smv| 检查原模型。将 \verb|FAIRNESS !request|
+注释掉和启用，各运行一次 \verb|NuSMV q1/req_noloop.smv|。
+
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+验证配置 & P1 & P2 & P3\\
+\midrule
+原模型 & \texttt{true} & \texttt{false} & ---\\
+删自环，无公平性 & \texttt{true} & --- & \texttt{false}\\
+删自环，启用公平性 & \texttt{true} & --- & \texttt{false}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\newpage
+\subsection{反例分析}
+
+\paragraph{原模型（a）}
+P1 在两个模型上都成立，因为 \verb|request| 一旦为真，下一步即满足 \verb|status = busy|。
+对于 P2，\(p\,U\,q\) 要求某个 \(j\geq 0\) 满足 \(q\)，并要求 \(p\) 在 \(j\) 之前的每一步成立。
+本题的 \(q\) 是 \verb|status != busy|，在两个初始状态中已为真。取 \(j=0\)，\(p\) 的检查区间为空，
+所以 \(U\) 子式立即成立，外层取反为假。图~\ref{fig:q1a} 的反例起点为 \verb|(TRUE, ready)|。
+
+\paragraph{删自环模型（b）}
+P3 要求 \verb|ready| 出现无限次。两条反例都从 \verb|(FALSE, ready)| 出发，
+此后始终处于 \verb|busy|。无公平性时，可以一直重复 \verb|(TRUE, busy)|（图~\ref{fig:q1b0}）。
+加入公平性后，反例在 \verb|(TRUE, busy)| 与 \verb|(FALSE, busy)| 之间交替（图~\ref{fig:q1b1}）。
+第一条边由“当前有请求，下一步忙碌”允许。返回的边上下一步有请求，
+所以新增分支不生效，默认分支允许保持忙碌。循环中 \verb|!request| 无限次出现且没有 \verb|ready|，
+因此满足公平性并违反 P3。
+
+\evidence{q1(a).png}{0 0 295bp 575bp}{fig:q1a}{原模型的两条规约及 P2 的反例}
+\evidence{q1(b)0.png}{0 0 295bp 596bp}{fig:q1b0}{删自环后，无公平性约束}
+\evidence{q1(b)1.png}{0 3bp 246bp 323bp}{fig:q1b1}{删自环后，启用 \texttt{FAIRNESS !request}}
+
+\newpage
+\section{四人过桥与手电筒}
+
+\subsection{建模思路}
+
+用 \verb|a|、\verb|b|、\verb|c|、\verb|d| 表示甲、乙、丙、丁在哪一岸，
+对应耗时 \(1,3,8,12\) 分钟。用 \verb|lamp| 表示手电筒在哪一岸。
+位置变量为假表示左岸，为真表示右岸，初始均为假。累计耗时 \verb|spent| 初始为 \(0\)。
+
+\verb|move| 枚举四种单人和六种双人组合。只有全部选中者与手电筒同岸时才可过桥。
+每次迁移同步翻转选中者和手电筒的位置，其余人留在原岸。
+\verb|cost| 按耗时从高到低检查谁被选中，取首个匹配者的耗时。
+\verb|goal| 要求四人及手电筒均在右岸，达到后保持位置和用时。
+\verb|spent| 的范围为 \verb|0..23|，超过 \(22\) 分钟统一记为 \(23\)。
+各次过桥耗时为正，因此超时后不会重新落入 \(21\) 或 \(22\) 分钟的阈值内。
+
+\subsection{关键规约}
+
+将限时可达性写成全路径上的“永远不能在给定时间内到达目标”。
+若规约为假，反例就给出一条限时到达的轨迹。
+
+\begin{Record}
+LTLSPEC !F (goal & spent <= 22)
+LTLSPEC !F (goal & spent <= 21)
+\end{Record}
+
+\subsection{验证结果}
+
+运行 \verb|NuSMV q2/bridge.smv|，使用 BDD 对可达状态空间做全局检查。
+第一条返回 \verb|false|，反例以 \(22\) 分钟到达目标。
+第二条返回 \verb|true|，证明 \(21\) 分钟以内无法到达目标。
+
+\subsection{反例分析与最优性}
+
+按反例的 \verb|move| 和 \verb|spent| 提取过桥步骤，箭头表示过桥方向。
+
+\begin{center}
+\begin{tabular}{@{}cllrr@{}}
+\toprule
+步骤 & 输入 & 动作 & 本次耗时（分） & 累计耗时（分）\\
+\midrule
+1 & \texttt{ab} & 甲、乙过桥 \(\rightarrow\) & 3 & 3\\
+2 & \texttt{solo\_b} & 乙送回手电筒 \(\leftarrow\) & 3 & 6\\
+3 & \texttt{cd} & 丙、丁过桥 \(\rightarrow\) & 12 & 18\\
+4 & \texttt{solo\_a} & 甲送回手电筒 \(\leftarrow\) & 1 & 19\\
+5 & \texttt{ab} & 甲、乙过桥 \(\rightarrow\) & 3 & 22\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+可行轨迹给出 \(T^\ast\leq 22\)，第二条规约成立给出 \(T^\ast>21\)。
+总耗时为整数，因此 \(T^\ast=22\) 分钟。
+
+\newpage
+\section{并发互斥协议的缺陷定位与修复}
+
+\subsection{建模思路}
+
+每个进程的状态为 \(n\)（非临界区）、\(t\)（尝试进入）或 \(c\)（临界区）。
+两个实例用 \verb|process| 声明，每步由调度器选中的进程执行迁移。
+两个进程均从 \(n\) 开始，各自的 \verb|flag| 初值为假。
+
+\paragraph{原协议（a）}
+保留 \verb|bug_prc| 的迁移逻辑。进程在 \(n\) 中检查对方的标志，
+若对方未置起标志，便可进入 \(t\)。在 \(t\) 被调度时直接进入 \(c\)，同时置起自身标志。
+离开 \(c\) 回到 \(n\) 时清除标志。
+
+\paragraph{Peterson 修复（b）}
+用共享布尔量 \verb|turn| 表示竞争时的优先方，假对应进程 1，真对应进程 2。
+进程在 \(n\to t\) 的同一步置起自身标志并把 \verb|turn| 让给对方。
+在 \(t\) 中，若对方的标志为假，或 \verb|turn| 指向自己，便可进入 \(c\)。
+离开 \(c\) 时清除标志。两个进程都使用 \verb|FAIRNESS running|
+和 \verb|FAIRNESS !(st = c)|，要求各自被无限次调度且无限次处于临界区外。
+
+先请求的进程在发生竞争时获得优先权。若另一个进程到达时已有一方处于 \(c\)，
+新请求会把优先权让给临界区内的进程。后者的标志在退出前保持为真，等待方因此无法提前进入。
+持有临界区的进程最终会退出，即使它随即再次请求，也会把优先权让给等待方。
+
+\subsection{关键规约}
+
+记 \(t_i\)、\(c_i\) 分别为进程 \(i\) 处于 \(t\)、\(c\)。
+下列规约对应 \verb|peterson.smv|，其中 \verb|c1|、\verb|c2| 是对状态表达式的命名。
+缺陷模型使用同样的安全性和活性条件，直接写出两个进程的状态表达式。
+
+\begin{Record}
+INVARSPEC !(c1 & c2)
+LTLSPEC G (pr1.st = t -> F c1)
+LTLSPEC G (pr2.st = t -> F c2)
+LTLSPEC FALSE
+\end{Record}
+
+\verb|INVARSPEC| 检查是否有可达状态使双方同时在临界区。
+两条活性规约检查每个进程进入 \(t\) 后，是否在每条公平执行上最终进入 \(c\)。
+\verb|FALSE| 哨兵用于检查是否至少存在一条公平路径，存在时会返回 \verb|false|。
+
+\paragraph{严格交替的检验（c，选做）}
+用 \(G(c_1 \to (c_1\,W\,(\neg c_1\land(\neg c_1\,W\,c_2))))\) 表达
+“进程 1 退出临界区后，在进程 2 进入前始终留在临界区外”。
+在 \verb|peterson.smv| 中把两层弱直到 \(p\,W\,q\) 各展开为
+\((p\,U\,q)\lor Gp\)。检查该式是否在所有公平执行上成立。
+
+\newpage
+\subsection{验证结果}
+
+分别运行 \verb|NuSMV q3/mutex_buggy.smv| 和 \verb|NuSMV q3/peterson.smv|。
+
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+规约 & 原协议 & Peterson 协议\\
+\midrule
+互斥安全性 & \texttt{false} & \texttt{true}\\
+进程 1 活性 & \texttt{true} & \texttt{true}\\
+进程 2 活性 & \texttt{true} & \texttt{true}\\
+公平路径哨兵 \texttt{FALSE} & --- & \texttt{false}\\
+进程 1 的严格交替条件 & --- & \texttt{false}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{反例分析}
+
+\paragraph{原协议的安全性反例}
+从 NuSMV 轨迹还原每步调度、进程状态和标志。\(0\) 和 \(1\) 分别表示假和真。
+
+\begin{center}
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+轨迹状态 & 本次调度 & \(\mathrm{st}_1\) & \(\mathrm{st}_2\) & \(\mathrm{flag}_1\) & \(\mathrm{flag}_2\)\\
+\midrule
+1.1 & 初始 & \(n\) & \(n\) & 0 & 0\\
+1.2 & 进程 1 & \(t\) & \(n\) & 0 & 0\\
+1.3 & 进程 2 & \(t\) & \(t\) & 0 & 0\\
+1.4 & 进程 2 & \(t\) & \(c\) & 0 & 1\\
+1.5 & 进程 1 & \(c\) & \(c\) & 1 & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+双方在 \(n\to t\) 时都看到对方的标志为假。进程 2 先进入 \(c\) 并置起标志，
+但进程 1 从 \(t\to c\) 时不再检查该标志，导致 \((c,c)\) 可达。
+让双方退出后继续交替调度和访问临界区，就可把该有限前缀延伸成公平路径。
+公平性不能排除这次安全性违背。原协议的两条活性仍成立，因为进程处于 \(t\) 时，
+下次获得调度就会直接进入 \(c\)。
+
+\paragraph{公平路径见证}
+Peterson 模型的 \verb|LTLSPEC FALSE| 反例给出一个可重复循环。
+双方从 \(n\) 依次发出请求，进程 1 先进入并退出，之后进程 2 进入并退出。
+两个进程在循环内都有调度机会，也都离开过临界区，满足两条公平性约束。
+因此两条活性规约的检查范围包含实际的公平执行。
+
+\paragraph{非严格交替见证}
+选做规约的反例在状态 2.7 至 2.10 给出
+\((c,n)\to(n,n)\to(t,n)\to(c,n)\)。
+进程 2 一直处于 \(n\)，进程 1 已完成一次退出和重新进入。
+该轨迹仍可满足调度公平性，因为进程 2 可以被调度并留在 \(n\)。
+因此 Peterson 协议允许这种连续访问。
+
+\end{document}

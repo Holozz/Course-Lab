@@ -15,7 +15,7 @@ INVARSPEC !(c1 & c2)
 LTLSPEC G (pr1.st = t -> F c1)
 LTLSPEC G (pr2.st = t -> F c2)
 
--- 若输出 is false，说明至少存在一条公平路径。
+-- 若输出 false，就说明至少存在一条公平路径。
 LTLSPEC FALSE
 
 -- 选做：否定下式的路径允许进程 1 在进程 2 未进入 c 时再次进入 c。

@@ -19,7 +19,7 @@ DEFINE
   take_c := move in {solo_c, ac, bc, cd};
   take_d := move in {solo_d, ad, bd, cd};
 
-  -- 入选的人必须与手电筒同岸。move 已限制每次选一人或两人。
+  -- 限制进行移动的人必须与手电筒同岸，move 已限制每次选一人或两人。
   legal := (take_a -> (a = lamp)) & (take_b -> (b = lamp))
          & (take_c -> (c = lamp)) & (take_d -> (d = lamp));
   goal := a & b & c & d & lamp;
@@ -46,7 +46,7 @@ ASSIGN
   next(d) := d xor (!goal & take_d);
   next(lamp) := lamp xor !goal;
 
-  -- 终点保持原状。超过 22 分钟一律记为 23，避免越界且保留两条规约所需信息。
+  -- 终点保持原状，这里超过 22 分钟一律记为 23，避免越界且保留两条规约所需信息。
   next(spent) := case
     goal               : spent;
     spent + cost <= 22 : spent + cost;
@@ -55,7 +55,7 @@ ASSIGN
 
 TRANS goal | legal
 
--- 用 BDD 全局检查。第一条的反例给出 22 分钟内的方案。
--- 第二条若成立，说明不存在 21 分钟内的方案。
+-- 用 BDD 全局检查，第一条的反例会给出 22 分钟内的方案
+-- 第二条若成立，说明不存在 21 分钟内的方案
 LTLSPEC !F (goal & spent <= 22)
 LTLSPEC !F (goal & spent <= 21)

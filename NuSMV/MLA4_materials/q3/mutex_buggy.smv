@@ -5,7 +5,8 @@ VAR
   pr2 : process bug_prc(pr1.flag);
 
 -- 请在此处补全互斥安全性与活性规约
--- 安全性检查所有可达状态。两条活性分别检查两个进程的请求。
+
+-- 安全性检查所有可达状态，两条活性分别检查两个进程的请求
 INVARSPEC !(pr1.st = c & pr2.st = c)
 LTLSPEC G (pr1.st = t -> F (pr1.st = c))
 LTLSPEC G (pr2.st = t -> F (pr2.st = c))
