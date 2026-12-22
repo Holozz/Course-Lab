@@ -1,4 +1,4 @@
-"""简化的集合演算模拟器。每个句法脑区只保存一个神经集。"""
+"""简化的集合演算模拟器，并且每个句法脑区只保存一个神经集。"""
 
 import numpy as np
 
@@ -27,12 +27,12 @@ class Brain:
         return np.argpartition(inputs, -self.k)[-self.k:]
 
     def encode(self, word, area, peers):
-        """本轮仅开放 LEX、已激活的关联脑区与新脑区之间的双向纤维。"""
+        """这一轮只开放 LEX、已激活的关联脑区和新脑区之间的双向纤维。"""
         if area in self.active:
             raise ValueError(f"脑区 {area} 已占用")
         self.active["LEX"] = self.lex[word]
         sources = ["LEX", *(peer for peer in peers if peer in self.active)]
-        # 钳制来源神经集，新脑区按输入强度竞争。首轮后加入区内反馈。
+        # 遏制来源神经集，让新脑区按输入强度竞争，首轮后加入区内反馈
         for _ in range(self.rounds):
             old = self.active.get(area)
             inputs = sum(self.fiber(src, area)[self.active[src]].sum(axis=0)
