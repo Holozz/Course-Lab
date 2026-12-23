@@ -1,0 +1,103 @@
+Lab5 5.7.1 主备切换实测（2026-12-23）
+节点角色输出仅保留角色、复制状态和通道等字段，其余为实测命令输出。
+实验数据库为两个新容器中的 postgres，测试表为 public.lab5_ha_probe。
+
+=== 1. Containers and initial roles ===
+NAMES       STATUS              PORTS
+slave       Up About a minute   127.0.0.1:9889->6432/tcp
+master      Up About a minute   127.0.0.1:9888->5432/tcp
+opengauss   Up 2 days           127.0.0.1:8888->5432/tcp
+[ master ]
+local_role                     : Primary
+db_state                       : Normal
+local_role                     : Primary
+peer_role                      : Standby
+state                          : Streaming
+sync_percent                   : 100%
+sync_state                     : Sync
+channel                        : 172.30.95.11:5433-->172.30.95.12:59054
+[ slave ]
+local_role                     : Standby
+db_state                       : Normal
+local_role                     : Standby
+peer_role                      : Primary
+state                          : Normal
+sync_percent                   : 100%
+channel                        : 172.30.95.12:59054<--172.30.95.11:5433
+=== 2. Write to master, read on slave ===
+NOTICE:  CREATE TABLE / PRIMARY KEY will create implicit index "lab5_ha_probe_pkey" for table "lab5_ha_probe"
+CREATE TABLE
+INSERT 0 1
+ id |         message          | is_standby
+----+--------------------------+------------
+  1 | before_switchover_master | t
+(1 row)
+
+=== 3. Switch over to slave ===
+[2026-12-23 10:24:41.103][646][][gs_ctl]: gs_ctl switchover ,datadir is /var/lib/opengauss/data
+[2026-12-23 10:24:41.103][646][][gs_ctl]: switchover term (1)
+[2026-12-23 10:24:41.110][646][][gs_ctl]: waiting for server to switchover........
+[2026-12-23 10:24:46.176][646][][gs_ctl]: done
+[2026-12-23 10:24:46.176][646][][gs_ctl]: switchover completed (/var/lib/opengauss/data)
+[ slave ]
+local_role                     : Primary
+db_state                       : Normal
+local_role                     : Primary
+peer_role                      : Standby
+state                          : Streaming
+sync_percent                   : 100%
+sync_state                     : Sync
+channel                        : 172.30.95.12:6433-->172.30.95.11:33476
+[ master ]
+local_role                     : Standby
+db_state                       : Normal
+local_role                     : Standby
+peer_role                      : Primary
+state                          : Normal
+sync_percent                   : 100%
+channel                        : 172.30.95.11:33476<--172.30.95.12:6433
+=== 4. Write to slave, read on master ===
+INSERT 0 1
+ id |         message          | is_standby
+----+--------------------------+------------
+  1 | before_switchover_master | t
+  2 | after_switchover_slave   | t
+(2 rows)
+
+=== 5. Switch back to master and verify replication ===
+[2026-12-23 10:24:47.741][1250][][gs_ctl]: gs_ctl switchover ,datadir is /var/lib/opengauss/data
+[2026-12-23 10:24:47.741][1250][][gs_ctl]: switchover term (1)
+[2026-12-23 10:24:47.747][1250][][gs_ctl]: waiting for server to switchover........
+[2026-12-23 10:24:52.824][1250][][gs_ctl]: done
+[2026-12-23 10:24:52.824][1250][][gs_ctl]: switchover completed (/var/lib/opengauss/data)
+[ master ]
+local_role                     : Primary
+db_state                       : Normal
+local_role                     : Primary
+peer_role                      : Standby
+state                          : Streaming
+sync_percent                   : 100%
+sync_state                     : Sync
+channel                        : 172.30.95.11:5433-->172.30.95.12:45576
+[ slave ]
+local_role                     : Standby
+db_state                       : Normal
+local_role                     : Standby
+peer_role                      : Primary
+state                          : Normal
+sync_percent                   : 100%
+channel                        : 172.30.95.12:45576<--172.30.95.11:5433
+INSERT 0 1
+ id |         message          | is_standby
+----+--------------------------+------------
+  1 | before_switchover_master | t
+  2 | after_switchover_slave   | t
+  3 | after_switchback_master  | t
+(3 rows)
+
+=== 6. Confirm the original development database ===
+opengauss Up 2 days 127.0.0.1:8888->5432/tcp
+ clients | cards | products | assets
+---------+-------+----------+--------
+      10 |    10 |        4 |      4
+(1 row)

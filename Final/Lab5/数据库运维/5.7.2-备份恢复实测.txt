@@ -1,0 +1,58 @@
+Lab5 5.7.2 手动备份和恢复实测
+范围为 finance 数据库的 finance Schema，目标库为 finance_restore。
+以下为实测终端输出，省略进度条。数据核对逐行比较全部字段，记录仅保留汇总。
+
+=== 1. Manual backup of schema finance ===
+gs_dump[port='5432'][finance][2026-12-23 16:43:32]: Begin scanning database.
+gs_dump[port='5432'][finance][2026-12-23 16:43:32]: Finish scanning database.
+gs_dump[port='5432'][finance][2026-12-23 16:43:32]: Start dumping objects
+gs_dump[port='5432'][finance][2026-12-23 16:43:32]: Finish dumping objects
+gs_dump[port='5432'][finance][2026-12-23 16:43:32]: dump database finance successfully
+gs_dump[port='5432'][finance][2026-12-23 16:43:32]: total time: 230  ms
+Archive: D:\Code\Course-DB\Final\Lab5\数据库运维\备份\finance-20261224-004331.dump
+Bytes: 6872
+SHA256: 87DA8A90F65727A7B4C27D1D156B4864AE5B9CAAF6471E5618B8A53A2C51B7E2
+Archive on Windows matches the container copy
+536; 1259 16406 TABLE finance bank_card vladi
+535; 1259 16395 TABLE finance client vladi
+538; 1259 16419 TABLE finance financial_asset vladi
+537; 1259 16411 TABLE finance financial_product vladi
+4583; 0 16406 TABLE DATA finance bank_card vladi
+4582; 0 16395 TABLE DATA finance client vladi
+4585; 0 16419 TABLE DATA finance financial_asset vladi
+4584; 0 16411 TABLE DATA finance financial_product vladi
+=== 2. Restore in a separate database ===
+CREATE DATABASE
+start restore operation ...
+end restore operation ...
+restore operation successful
+total time: 196  ms
+Connection and restored schema
+You are connected to database "finance_restore" as user "omm" via socket in "/tmp" at port "5432".
+                               List of relations
+ Schema  |       Name        | Type  | Owner |             Storage
+---------+-------------------+-------+-------+----------------------------------
+ finance | bank_card         | table | vladi | {orientation=row,compression=no}
+ finance | client            | table | vladi | {orientation=row,compression=no}
+ finance | financial_asset   | table | vladi | {orientation=row,compression=no}
+ finance | financial_product | table | vladi | {orientation=row,compression=no}
+(4 rows)
+
+=== 3. Compare row counts and full row contents ===
+ database | clients | cards | products | assets
+----------+---------+-------+----------+--------
+ finance  |      10 |    10 |        4 |      4
+(1 row)
+
+    database     | clients | cards | products | assets
+-----------------+---------+-------+----------+--------
+ finance_restore |      10 |    10 |        4 |      4
+(1 row)
+
+client : 10 rows, all fields match
+bank_card : 10 rows, all fields match
+financial_product : 4 rows, all fields match
+financial_asset : 4 rows, all fields match
+=== 4. Compare constraints and indexes ===
+Constraints and index definitions match (14 definitions)
+Manual backup and restore verification passed
