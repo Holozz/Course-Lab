@@ -2,12 +2,34 @@ package org.example.dao;
 
 import javax.sql.rowset.CachedRowSet;
 import javax.sql.rowset.RowSetProvider;
+import java.math.BigDecimal;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 
 public class BankCard {
+    public BigDecimal lockBalance(String cardNumber) throws SQLException {
+        String sql = "SELECT b_balance FROM finance.bank_card WHERE b_number = ? FOR UPDATE";
+        try (PreparedStatement stmt = conn.prepareStatement(sql)) {
+            stmt.setString(1, cardNumber);
+            try (ResultSet rs = stmt.executeQuery()) {
+                return rs.next() ? rs.getBigDecimal(1) : null;
+            }
+        }
+    }
+
+    public void updateBalance(String cardNumber, BigDecimal balance) throws SQLException {
+        String sql = "UPDATE finance.bank_card SET b_balance = ? WHERE b_number = ?";
+        try (PreparedStatement stmt = conn.prepareStatement(sql)) {
+            stmt.setBigDecimal(1, balance);
+            stmt.setString(2, cardNumber);
+            if (stmt.executeUpdate() != 1) {
+                throw new SQLException("未能更新银行卡余额。");
+            }
+        }
+    }
+
     private static final String SELECT_CARD = """
             SELECT b_number AS "银行卡号", b_type AS "卡片类型", b_client_id AS "客户ID"
             FROM finance.bank_card

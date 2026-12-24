@@ -2,6 +2,7 @@ package org.example.console;
 
 import org.example.service.Service;
 
+import java.math.BigDecimal;
 import java.sql.ResultSet;
 import java.sql.ResultSetMetaData;
 import java.sql.SQLException;
@@ -23,6 +24,7 @@ public class FlowControl {
              8. 理财产品查询
              9. 理财产品申购
             10. 理财产品赎回
+            11. 银行卡转账
              0. 退出
             """;
 
@@ -76,7 +78,8 @@ public class FlowControl {
             case 8 -> printRows("理财产品", service.listProducts(), "暂无理财产品。");
             case 9 -> buyAsset();
             case 10 -> showResult(service.redeemAsset(readPositiveInt("资产编号：")), "赎回成功。", "资产不存在。");
-            default -> System.out.println("无效的操作编号，请选择 0 到 10。");
+            case 11 -> transfer();
+            default -> System.out.println("无效的操作编号，请选择 0 到 11。");
         }
     }
 
@@ -110,6 +113,20 @@ public class FlowControl {
         int amount = readPositiveInt("申购金额：");
         int assetId = readPositiveInt("新资产编号：");
         showResult(service.buyAsset(clientId, productId, amount, assetId), "申购成功。", "申购失败。");
+    }
+
+    private void transfer() throws SQLException {
+        String fromCard = readRequired("付款卡号：");
+        String toCard = readRequired("收款卡号：");
+        BigDecimal amount;
+        try {
+            amount = new BigDecimal(readRequired("转账金额："));
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("请输入有效的转账金额。");
+        }
+        Service.TransferReceipt receipt = service.transfer(fromCard, toCard, amount);
+        System.out.printf("转账成功。流水编号 %d，付款卡余额 %s，收款卡余额 %s。%n",
+                receipt.transferId(), receipt.fromBalance().toPlainString(), receipt.toBalance().toPlainString());
     }
 
     private boolean printRows(String title, ResultSet rows, String emptyMessage) throws SQLException {
