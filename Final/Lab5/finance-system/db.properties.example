@@ -1,0 +1,4 @@
+driver=org.opengauss.Driver
+url=jdbc:opengauss://127.0.0.1:8888/finance
+username=vladi
+password=REPLACE_WITH_LOCAL_PASSWORD
