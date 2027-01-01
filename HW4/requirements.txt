@@ -1,0 +1,8 @@
+numpy>=1.24.0
+matplotlib>=3.7.0
+pillow>=9.5.0
+torch>=2.0.0
+torchvision>=0.15.0
+open_clip_torch>=2.24.0
+# 若选做 BLIP 字幕增强或精排，可额外安装：
+# transformers>=4.38.0
